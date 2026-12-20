@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { WhatsAppChatWidget } from "@/components/WhatsAppChatWidget";
 import {
   buildWhatsAppUrl,
   getLabelMap,
@@ -51,10 +51,17 @@ export default async function LocaleLayout({
         paymentMethods={paymentMethods}
         whatsappUrl={whatsappUrl}
       />
-      <WhatsAppFloat
-        url={whatsappUrl}
-        label={labels["whatsapp.tooltip"] || "Chat on WhatsApp"}
-        isRtl={isAr}
+      <WhatsAppChatWidget
+        locale={locale}
+        brandName={labels["brand.name"] || "DigitalCraft"}
+        whatsappNumber={settings.whatsapp_number}
+        whatsappBaseUrl={buildWhatsAppUrl(settings.whatsapp_number)}
+        welcomeMessage={
+          isAr
+            ? settings.whatsapp_default_message_ar
+            : settings.whatsapp_default_message_en
+        }
+        buttonLabel={labels["whatsapp.tooltip"] || "Chat on WhatsApp"}
       />
     </div>
   );

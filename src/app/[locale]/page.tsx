@@ -16,6 +16,7 @@ import {
 import { DomainChecker } from "@/components/DomainChecker";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
+import { WhatsAppTriggerButton } from "@/components/WhatsAppChatWidget";
 import {
   buildWhatsAppUrl,
   getLabelMap,
@@ -135,15 +136,10 @@ export default async function HomePage({
               >
                 <span>{labels["hero.cta_secondary"]}</span>
               </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-500"
-              >
+              <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-500">
                 <MessageCircle className="h-4 w-4" />
                 <span>{labels["hero.cta_whatsapp"]}</span>
-              </a>
+              </WhatsAppTriggerButton>
             </div>
           </div>
 
@@ -303,15 +299,10 @@ export default async function HomePage({
                     <span>{labels["nav.order_now"]}</span>
                     <ArrowIcon className="h-4 w-4" />
                   </Link>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-500"
-                  >
+                  <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-500">
                     <MessageCircle className="h-4 w-4" />
                     <span>{labels["hero.cta_whatsapp"]}</span>
-                  </a>
+                  </WhatsAppTriggerButton>
                 </div>
               </div>
 
@@ -362,15 +353,10 @@ export default async function HomePage({
               <ShieldCheck className="h-4 w-4" />
               <span>{labels["nav.contact"]}</span>
             </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-emerald-500"
-            >
+            <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-emerald-500">
               <MessageCircle className="h-4 w-4" />
               <span>{labels["hero.cta_whatsapp"]}</span>
-            </a>
+            </WhatsAppTriggerButton>
           </div>
         </div>
       </section>

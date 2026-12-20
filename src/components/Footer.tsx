@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { WhatsAppTriggerButton } from "@/components/WhatsAppChatWidget";
 import type { Locale, PaymentMethodRecord, SiteSettings } from "@/lib/types";
 
 interface FooterProps {
@@ -123,15 +124,10 @@ export function Footer({
                 </span>
               </li>
               <li>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
-                >
+                <WhatsAppTriggerButton className="mt-2 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500">
                   <MessageCircle className="h-4 w-4" />
                   <span>{labels["hero.cta_whatsapp"] || "Chat on WhatsApp"}</span>
-                </a>
+                </WhatsAppTriggerButton>
               </li>
             </ul>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { WhatsAppTriggerButton } from "@/components/WhatsAppChatWidget";
 import { buildWhatsAppUrl, getLabelMap, getSiteSettings } from "@/lib/data";
 import { buildLocaleMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
@@ -77,15 +78,10 @@ export default async function ContactPage({
                 ? "تحدث مباشرة مع فريق المبيعات والتطوير للحصول على رد سريع وعرض سعر مخصص."
                 : "Chat directly with our team for instant answers, quotes, and domain checks."}
             </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
-            >
+            <WhatsAppTriggerButton className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700">
               <MessageCircle className="h-4 w-4" />
               <span>{labels["hero.cta_whatsapp"] || "Chat on WhatsApp"}</span>
-            </a>
+            </WhatsAppTriggerButton>
           </div>
 
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">

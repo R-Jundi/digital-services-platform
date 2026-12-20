@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Globe, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { openWhatsAppChatBox } from "@/components/WhatsAppChatWidget";
 import type { Locale } from "@/lib/types";
 
 interface NavbarProps {
@@ -78,15 +79,14 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
             <span>{locale === "ar" ? "English" : "العربية"}</span>
           </Link>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openWhatsAppChatBox()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp</span>
-          </a>
+          </button>
 
           <Link
             href={`/${locale}/order`}
@@ -129,15 +129,17 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
               <Globe className="h-4 w-4" />
               {locale === "ar" ? "English" : "العربية"}
             </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openWhatsAppChatBox();
+              }}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
-            </a>
+            </button>
             <Link
               href={`/${locale}/order`}
               onClick={() => setOpen(false)}
