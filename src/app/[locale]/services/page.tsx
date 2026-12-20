@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
-import { getLabelMap, getServices } from "@/lib/data";
+import { getLabelMap, getServices, getSiteSettings } from "@/lib/data";
 import { buildLocaleMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
@@ -31,6 +31,8 @@ export default async function ServicesPage({
   const locale: Locale = raw === "ar" ? "ar" : "en";
   const labels = getLabelMap(locale);
   const services = getServices({ activeOnly: true });
+  const settings = getSiteSettings();
+  const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -47,7 +49,13 @@ export default async function ServicesPage({
       </div>
 
       <div className="mt-10">
-        <ServiceCatalog locale={locale} labels={labels} services={services} />
+        <ServiceCatalog
+          locale={locale}
+          labels={labels}
+          services={services}
+          defaultCurrency={settings.default_currency}
+          discountPercent={discountPct}
+        />
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
+  Bot,
   Check,
   CreditCard,
   DollarSign,
@@ -14,11 +15,11 @@ import {
   LayoutGrid,
   LogOut,
   Package,
+  Palette,
   Save,
   Settings,
   ShoppingBag,
   Sparkles,
-  Trash2,
 } from "lucide-react";
 import type {
   ContactInquiryRecord,
@@ -26,15 +27,18 @@ import type {
   PaymentMethodRecord,
   SiteSettings,
 } from "@/lib/types";
+import { AdminInquiriesTab } from "./AdminInquiriesTab";
 import { AdminLabelsTab } from "./AdminLabelsTab";
 import { AdminOrdersTab } from "./AdminOrdersTab";
 import { AdminPortfolioTab } from "./AdminPortfolioTab";
 import { AdminServicesTab } from "./AdminServicesTab";
+import { AdminThemePricingTab } from "./AdminThemePricingTab";
 
 type TabId =
   | "overview"
   | "orders"
   | "services"
+  | "theme"
   | "labels"
   | "portfolio"
   | "payments"
@@ -154,23 +158,6 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
     }
   }
 
-  async function updateInquiryStatus(id: number, status: ContactInquiryRecord["status"]) {
-    await fetch(`/api/admin/inquiries/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    await loadInquiries();
-    await loadOverview();
-  }
-
-  async function deleteInquiry(id: number) {
-    if (!confirm("Delete this inquiry?")) return;
-    await fetch(`/api/admin/inquiries/${id}`, { method: "DELETE" });
-    await loadInquiries();
-    await loadOverview();
-  }
-
   const navItems: Array<{ id: TabId; label: string; icon: typeof LayoutDashboard; badge?: number }> = [
     { id: "overview", label: "Overview", icon: LayoutDashboard },
     {
@@ -179,17 +166,18 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
       icon: ShoppingBag,
       badge: overview?.stats.awaitingVerification || 0,
     },
-    { id: "services", label: "Services", icon: Package },
+    { id: "services", label: "Services & Packages", icon: Package },
+    { id: "theme", label: "Theme & Pricing", icon: Palette },
     { id: "labels", label: "Content & Labels", icon: Languages },
     { id: "portfolio", label: "Sample Websites", icon: LayoutGrid },
     { id: "payments", label: "Payment Methods", icon: CreditCard },
     {
       id: "inquiries",
-      label: "Inquiries",
+      label: "Inquiries & Follow-Up",
       icon: Inbox,
       badge: overview?.stats.newInquiries || 0,
     },
-    { id: "settings", label: "Settings & SEO", icon: Settings },
+    { id: "settings", label: "AI Agent & SEO", icon: Settings },
   ];
 
   return (
@@ -549,70 +537,22 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
             </div>
           )}
 
+          {tab === "theme" && settings && (
+            <AdminThemePricingTab
+              settings={settings}
+              onChange={setSettings}
+              onSave={saveSettings}
+            />
+          )}
+
           {tab === "inquiries" && (
-            <div className="space-y-4">
-              <div>
-                <h2 className="text-xl font-extrabold text-slate-900">
-                  Contact Us Inquiries
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Messages submitted from the bilingual Contact Us page.
-                </p>
-              </div>
-              {inquiries.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
-                  No contact inquiries yet.
-                </div>
-              ) : (
-                inquiries.map((inq) => (
-                  <div
-                    key={inq.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-5"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <div className="font-extrabold text-slate-900">
-                          {inq.name}{" "}
-                          <span className="text-xs font-normal text-slate-500">
-                            ({inq.email} • {inq.phone})
-                          </span>
-                        </div>
-                        <div className="mt-1 text-xs text-indigo-700 font-semibold">
-                          {inq.service_interest} • {inq.budget_range} •{" "}
-                          {inq.created_at}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <select
-                          value={inq.status}
-                          onChange={(e) =>
-                            updateInquiryStatus(
-                              inq.id,
-                              e.target.value as ContactInquiryRecord["status"]
-                            )
-                          }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold"
-                        >
-                          <option value="new">New</option>
-                          <option value="replied">Replied</option>
-                          <option value="archived">Archived</option>
-                        </select>
-                        <button
-                          type="button"
-                          onClick={() => deleteInquiry(inq.id)}
-                          className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <p className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
-                      {inq.message}
-                    </p>
-                  </div>
-                ))
-              )}
-            </div>
+            <AdminInquiriesTab
+              inquiries={inquiries}
+              onRefresh={async () => {
+                await loadInquiries();
+                await loadOverview();
+              }}
+            />
           )}
 
           {tab === "settings" && settings && (
@@ -624,10 +564,10 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-900">
-                      Site, WhatsApp & SEO Settings
+                      AI Agent, Contact & SEO Settings
                     </h2>
                     <p className="text-xs text-slate-500">
-                      Update your WhatsApp number, contact info, canonical domain, and bilingual SEO meta tags.
+                      Configure your bilingual AI Agent, custom knowledge, contact info, canonical domain, and SEO meta tags.
                     </p>
                   </div>
                   <button
@@ -638,20 +578,85 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                   </button>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-600">
-                      WhatsApp Number (with country code)
-                    </label>
-                    <input
-                      type="text"
-                      value={settings.whatsapp_number}
-                      onChange={(e) =>
-                        setSettings({ ...settings, whatsapp_number: e.target.value })
-                      }
-                      className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                    />
+                {/* AI Agent Configuration */}
+                <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-4">
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-indigo-950">
+                    <Bot className="h-4 w-4 text-indigo-600" />
+                    <span>Bilingual AI Agent Configuration</span>
                   </div>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600">
+                        AI Agent Name (English)
+                      </label>
+                      <input
+                        type="text"
+                        value={settings.ai_agent_name_en}
+                        onChange={(e) =>
+                          setSettings({ ...settings, ai_agent_name_en: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600">
+                        AI Agent Name (Arabic)
+                      </label>
+                      <input
+                        type="text"
+                        dir="rtl"
+                        value={settings.ai_agent_name_ar}
+                        onChange={(e) =>
+                          setSettings({ ...settings, ai_agent_name_ar: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600">
+                        Welcome Message (English)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={settings.ai_welcome_en}
+                        onChange={(e) =>
+                          setSettings({ ...settings, ai_welcome_en: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-600">
+                        Welcome Message (Arabic)
+                      </label>
+                      <textarea
+                        rows={2}
+                        dir="rtl"
+                        value={settings.ai_welcome_ar}
+                        onChange={(e) =>
+                          setSettings({ ...settings, ai_welcome_ar: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-slate-600">
+                        Custom Business Knowledge & Special Policies (used by the AI Agent)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={settings.ai_custom_knowledge}
+                        onChange={(e) =>
+                          setSettings({ ...settings, ai_custom_knowledge: e.target.value })
+                        }
+                        placeholder="Add custom guarantees, SLA, office hours, hosting policies, or FAQs..."
+                        className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
                   <div>
                     <label className="block text-xs font-bold text-slate-600">
                       Public Contact Phone
@@ -678,7 +683,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                       className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                     />
                   </div>
-                  <div>
+                  <div className="md:col-span-2">
                     <label className="block text-xs font-bold text-slate-600">
                       Canonical Site URL (for Sitemap & SEO)
                     </label>

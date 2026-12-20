@@ -3,22 +3,21 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  Bot,
   CheckCircle2,
   CreditCard,
   Globe,
-  MessageCircle,
   Search,
   ShieldCheck,
   Smartphone,
   Sparkles,
   Zap,
 } from "lucide-react";
+import { AiAgentTriggerButton } from "@/components/AiAgentWidget";
 import { DomainChecker } from "@/components/DomainChecker";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
-import { WhatsAppTriggerButton } from "@/components/WhatsAppChatWidget";
 import {
-  buildWhatsAppUrl,
   getLabelMap,
   getPaymentMethods,
   getPortfolioSamples,
@@ -54,12 +53,7 @@ export default async function HomePage({
   const services = getServices({ activeOnly: true });
   const portfolio = getPortfolioSamples(true);
   const paymentMethods = getPaymentMethods(true);
-  const whatsappUrl = buildWhatsAppUrl(
-    settings.whatsapp_number,
-    isAr
-      ? settings.whatsapp_default_message_ar
-      : settings.whatsapp_default_message_en
-  );
+  const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   const baseUrl = settings.seo_site_url.replace(/\/$/, "");
   const jsonLd = {
@@ -105,7 +99,13 @@ export default async function HomePage({
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 text-white">
+      <section
+        className="relative overflow-hidden text-white"
+        style={{
+          background:
+            "linear-gradient(to bottom, var(--hero-from, #020617), var(--hero-to, #1e1b4b))",
+        }}
+      >
         <div className="pointer-events-none absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,#6366f1,transparent_45%),radial-gradient(circle_at_bottom_left,#10b981,transparent_40%)]" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="mx-auto max-w-3xl text-center">
@@ -125,7 +125,8 @@ export default async function HomePage({
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href={`/${locale}/services`}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500"
+                style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:opacity-90"
               >
                 <span>{labels["hero.cta_primary"]}</span>
                 <ArrowIcon className="h-4 w-4" />
@@ -136,10 +137,15 @@ export default async function HomePage({
               >
                 <span>{labels["hero.cta_secondary"]}</span>
               </Link>
-              <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-500">
-                <MessageCircle className="h-4 w-4" />
-                <span>{labels["hero.cta_whatsapp"]}</span>
-              </WhatsAppTriggerButton>
+              <AiAgentTriggerButton
+                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
+              >
+                <Bot className="h-4 w-4" />
+                <span>
+                  {labels["hero.cta_ai"] ||
+                    (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
+                </span>
+              </AiAgentTriggerButton>
             </div>
           </div>
 
@@ -235,7 +241,13 @@ export default async function HomePage({
           </div>
 
           <div className="mt-10">
-            <ServiceCatalog locale={locale} labels={labels} services={services} />
+            <ServiceCatalog
+              locale={locale}
+              labels={labels}
+              services={services}
+              defaultCurrency={settings.default_currency}
+              discountPercent={discountPct}
+            />
           </div>
         </div>
       </section>
@@ -299,10 +311,13 @@ export default async function HomePage({
                     <span>{labels["nav.order_now"]}</span>
                     <ArrowIcon className="h-4 w-4" />
                   </Link>
-                  <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-500">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>{labels["hero.cta_whatsapp"]}</span>
-                  </WhatsAppTriggerButton>
+                  <AiAgentTriggerButton className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">
+                    <Bot className="h-4 w-4" />
+                    <span>
+                      {labels["hero.cta_ai"] ||
+                        (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
+                    </span>
+                  </AiAgentTriggerButton>
                 </div>
               </div>
 
@@ -342,8 +357,8 @@ export default async function HomePage({
           </h2>
           <p className="mt-2.5 text-base text-slate-600">
             {isAr
-              ? "تواصل معنا الآن عبر نموذج التواصل أو واتساب للحصول على استشارة مجانية وعرض سعر فوري."
-              : "Reach out via our contact form or WhatsApp for a free consultation and fast project kickoff."}
+              ? "تواصل معنا عبر نموذج التواصل أو اسأل المساعد الذكي 24/7 للحصول على إجابة فورية ومتابعة مخصصة."
+              : "Reach out via our contact form or chat with our 24/7 AI Assistant for instant answers and follow-up."}
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
@@ -353,10 +368,15 @@ export default async function HomePage({
               <ShieldCheck className="h-4 w-4" />
               <span>{labels["nav.contact"]}</span>
             </Link>
-            <WhatsAppTriggerButton className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-emerald-500">
-              <MessageCircle className="h-4 w-4" />
-              <span>{labels["hero.cta_whatsapp"]}</span>
-            </WhatsAppTriggerButton>
+            <AiAgentTriggerButton
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-indigo-700"
+            >
+              <Bot className="h-4 w-4" />
+              <span>
+                {labels["hero.cta_ai"] ||
+                  (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
+              </span>
+            </AiAgentTriggerButton>
           </div>
         </div>
       </section>

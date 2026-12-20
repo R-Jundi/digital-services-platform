@@ -5,6 +5,20 @@ export interface SiteSettings {
   whatsapp_number: string;
   whatsapp_default_message_en: string;
   whatsapp_default_message_ar: string;
+  ai_agent_name_en: string;
+  ai_agent_name_ar: string;
+  ai_welcome_en: string;
+  ai_welcome_ar: string;
+  ai_custom_knowledge: string;
+  ai_openai_model: string;
+  theme_preset: string;
+  theme_primary: string;
+  theme_accent: string;
+  theme_hero_from: string;
+  theme_hero_to: string;
+  pricing_discount_percent: string;
+  pricing_promo_en: string;
+  pricing_promo_ar: string;
   contact_email: string;
   contact_phone: string;
   office_address_en: string;
@@ -163,16 +177,29 @@ export interface PaymentTransactionRecord {
   created_at: string;
 }
 
+export type InquiryStatus =
+  | "new"
+  | "contacted"
+  | "follow_up_scheduled"
+  | "quoted"
+  | "converted"
+  | "replied"
+  | "archived";
+
 export interface ContactInquiryRecord {
   id: number;
   name: string;
   email: string;
   phone: string;
+  company: string;
+  source: "contact_form" | "ai_agent";
   service_interest: string;
   budget_range: string;
   message: string;
+  transcript: string;
   locale: Locale;
-  status: "new" | "replied" | "archived";
+  status: InquiryStatus;
+  follow_up_date: string;
   admin_notes: string;
   created_at: string;
   updated_at: string;

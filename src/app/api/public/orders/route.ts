@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 import {
-  buildWhatsAppUrl,
   getPaymentMethods,
   getServiceById,
   getSiteSettings,
@@ -53,12 +52,21 @@ export async function POST(request: Request) {
       );
     }
 
+    const settings = getSiteSettings();
+    const discountPct = Math.min(
+      80,
+      Math.max(0, Number(settings.pricing_discount_percent) || 0)
+    );
     const service = data.service_id ? getServiceById(data.service_id) : null;
-    const amount = service
+    const baseAmount = service
       ? data.currency === "JOD"
         ? service.price_jod
         : service.price_usd
       : 0;
+    const amount =
+      discountPct > 0
+        ? Math.round(baseAmount * ((100 - discountPct) / 100))
+        : baseAmount;
     const serviceTitle =
       service?.title_en || data.custom_service_title || "Custom Digital Project";
     const category = service?.category || data.category;
@@ -105,12 +113,6 @@ export async function POST(request: Request) {
         data.transaction_reference.trim()
       );
 
-    const settings = getSiteSettings();
-    const waText =
-      data.locale === "ar"
-        ? `مرحباً، قمت بتقديم طلب جديد رقم ${orderNumber} للخدمة: ${service?.title_ar || serviceTitle} (${amount} ${data.currency}) عبر ${paymentMethod.name_ar}.${data.transaction_reference ? ` الرقم المرجعي: ${data.transaction_reference}` : ""}`
-        : `Hello! I just submitted order ${orderNumber} for ${serviceTitle} (${amount} ${data.currency}) via ${paymentMethod.name_en}.${data.transaction_reference ? ` Ref: ${data.transaction_reference}` : ""}`;
-
     return NextResponse.json(
       {
         id: result.lastInsertRowid,
@@ -119,7 +121,6 @@ export async function POST(request: Request) {
         currency: data.currency,
         payment_status: paymentStatus,
         payment_method: paymentMethod,
-        whatsapp_url: buildWhatsAppUrl(settings.whatsapp_number, waText),
       },
       { status: 201 }
     );

@@ -11,6 +11,8 @@ interface ServiceCatalogProps {
   services: ServiceRecord[];
   initialCategory?: string;
   limit?: number;
+  defaultCurrency?: Currency;
+  discountPercent?: number;
 }
 
 export function ServiceCatalog({
@@ -19,10 +21,12 @@ export function ServiceCatalog({
   services,
   initialCategory = "all",
   limit,
+  defaultCurrency = "USD",
+  discountPercent = 0,
 }: ServiceCatalogProps) {
   const isAr = locale === "ar";
   const [category, setCategory] = useState(initialCategory);
-  const [currency, setCurrency] = useState<Currency>("USD");
+  const [currency, setCurrency] = useState<Currency>(defaultCurrency);
 
   const tabs = [
     { id: "all", label: labels["services.tab_all"] || "All Services" },
@@ -90,7 +94,15 @@ export function ServiceCatalog({
           const desc = isAr ? s.short_desc_ar : s.short_desc_en;
           const features = isAr ? s.features_ar : s.features_en;
           const badge = isAr ? s.badge_ar : s.badge_en;
-          const price = currency === "JOD" ? `${s.price_jod} JOD` : `$${s.price_usd}`;
+          const baseNum = currency === "JOD" ? s.price_jod : s.price_usd;
+          const discountedNum =
+            discountPercent > 0
+              ? Math.round(baseNum * ((100 - discountPercent) / 100))
+              : baseNum;
+          const price =
+            currency === "JOD" ? `${discountedNum} JOD` : `$${discountedNum}`;
+          const origPrice =
+            currency === "JOD" ? `${baseNum} JOD` : `$${baseNum}`;
 
           return (
             <article
@@ -126,6 +138,11 @@ export function ServiceCatalog({
 
                 <div className="mt-5 flex items-baseline gap-2 border-y border-slate-100 py-4">
                   <span className="text-3xl font-black text-slate-900">{price}</span>
+                  {discountPercent > 0 && (
+                    <span className="text-sm font-bold text-slate-400 line-through">
+                      {origPrice}
+                    </span>
+                  )}
                   <span className="text-xs font-semibold text-slate-500">
                     {billingLabel(s.billing_cycle)}
                   </span>

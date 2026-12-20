@@ -1,13 +1,8 @@
 import { notFound } from "next/navigation";
+import { AiAgentWidget } from "@/components/AiAgentWidget";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { WhatsAppChatWidget } from "@/components/WhatsAppChatWidget";
-import {
-  buildWhatsAppUrl,
-  getLabelMap,
-  getPaymentMethods,
-  getSiteSettings,
-} from "@/lib/data";
+import { getLabelMap, getPaymentMethods, getSiteSettings } from "@/lib/data";
 import type { Locale } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -29,39 +24,50 @@ export default async function LocaleLayout({
   const settings = getSiteSettings();
   const labels = getLabelMap(locale);
   const paymentMethods = getPaymentMethods(true);
-  const whatsappUrl = buildWhatsAppUrl(
-    settings.whatsapp_number,
-    isAr
-      ? settings.whatsapp_default_message_ar
-      : settings.whatsapp_default_message_en
-  );
+  const promoText = isAr ? settings.pricing_promo_ar : settings.pricing_promo_en;
+  const discountPct = Number(settings.pricing_discount_percent) || 0;
+
+  const themeVars = {
+    "--brand-primary": settings.theme_primary || "#4f46e5",
+    "--brand-accent": settings.theme_accent || "#10b981",
+    "--hero-from": settings.theme_hero_from || "#020617",
+    "--hero-to": settings.theme_hero_to || "#1e1b4b",
+  } as React.CSSProperties;
 
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
       lang={locale}
+      style={themeVars}
       className={`flex min-h-screen flex-col ${isAr ? "font-arabic" : "font-latin"}`}
     >
-      <Navbar locale={locale} labels={labels} whatsappUrl={whatsappUrl} />
+      {(promoText || discountPct > 0) && (
+        <div
+          className="px-4 py-2 text-center text-xs font-bold text-white"
+          style={{ backgroundColor: "var(--brand-primary)" }}
+        >
+          {promoText ||
+            (isAr
+              ? `عرض خاص: خصم ${discountPct}% على جميع الباقات لفترة محدودة!`
+              : `Special Offer: ${discountPct}% off all packages for a limited time!`)}
+        </div>
+      )}
+      <Navbar locale={locale} labels={labels} />
       <main className="flex-1">{children}</main>
       <Footer
         locale={locale}
         labels={labels}
         settings={settings}
         paymentMethods={paymentMethods}
-        whatsappUrl={whatsappUrl}
       />
-      <WhatsAppChatWidget
+      <AiAgentWidget
         locale={locale}
-        brandName={labels["brand.name"] || "DigitalCraft"}
-        whatsappNumber={settings.whatsapp_number}
-        whatsappBaseUrl={buildWhatsAppUrl(settings.whatsapp_number)}
-        welcomeMessage={
-          isAr
-            ? settings.whatsapp_default_message_ar
-            : settings.whatsapp_default_message_en
+        agentName={isAr ? settings.ai_agent_name_ar : settings.ai_agent_name_en}
+        welcomeMessage={isAr ? settings.ai_welcome_ar : settings.ai_welcome_en}
+        buttonLabel={
+          labels["ai.tooltip"] ||
+          (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")
         }
-        buttonLabel={labels["whatsapp.tooltip"] || "Chat on WhatsApp"}
       />
     </div>
   );

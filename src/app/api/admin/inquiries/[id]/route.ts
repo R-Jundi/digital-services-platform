@@ -15,10 +15,16 @@ export async function PUT(
   db.prepare(
     `UPDATE contact_inquiries SET
       status = COALESCE(?, status),
+      follow_up_date = COALESCE(?, follow_up_date),
       admin_notes = COALESCE(?, admin_notes),
       updated_at = datetime('now')
      WHERE id = ?`
-  ).run(d.status ?? null, d.admin_notes ?? null, Number(id));
+  ).run(
+    d.status ?? null,
+    d.follow_up_date ?? null,
+    d.admin_notes ?? null,
+    Number(id)
+  );
   return NextResponse.json({ ok: true });
 }
 

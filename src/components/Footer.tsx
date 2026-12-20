@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles } from "lucide-react";
-import { WhatsAppTriggerButton } from "@/components/WhatsAppChatWidget";
+import { Bot, Mail, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { AiAgentTriggerButton } from "@/components/AiAgentWidget";
 import type { Locale, PaymentMethodRecord, SiteSettings } from "@/lib/types";
 
 interface FooterProps {
@@ -8,7 +8,6 @@ interface FooterProps {
   labels: Record<string, string>;
   settings: SiteSettings;
   paymentMethods: PaymentMethodRecord[];
-  whatsappUrl: string;
 }
 
 export function Footer({
@@ -16,7 +15,6 @@ export function Footer({
   labels,
   settings,
   paymentMethods,
-  whatsappUrl,
 }: FooterProps) {
   const isAr = locale === "ar";
   return (
@@ -25,7 +23,10 @@ export function Footer({
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <div
+                className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+              >
                 <Sparkles className="h-5 w-5" />
               </div>
               <span className="text-lg font-extrabold text-white">
@@ -124,10 +125,15 @@ export function Footer({
                 </span>
               </li>
               <li>
-                <WhatsAppTriggerButton className="mt-2 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-500">
-                  <MessageCircle className="h-4 w-4" />
-                  <span>{labels["hero.cta_whatsapp"] || "Chat on WhatsApp"}</span>
-                </WhatsAppTriggerButton>
+                <AiAgentTriggerButton
+                  className="mt-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold text-white transition hover:opacity-90"
+                >
+                  <Bot className="h-4 w-4" />
+                  <span>
+                    {labels["hero.cta_ai"] ||
+                      (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
+                  </span>
+                </AiAgentTriggerButton>
               </li>
             </ul>
           </div>

@@ -32,6 +32,24 @@ export function getSiteSettings(): SiteSettings {
     whatsapp_number: map.whatsapp_number || "00962777766212",
     whatsapp_default_message_en: map.whatsapp_default_message_en || "",
     whatsapp_default_message_ar: map.whatsapp_default_message_ar || "",
+    ai_agent_name_en: map.ai_agent_name_en || "DigitalCraft AI Assistant",
+    ai_agent_name_ar: map.ai_agent_name_ar || "المساعد الذكي — ديجيتال كرافت",
+    ai_welcome_en:
+      map.ai_welcome_en ||
+      "Hi! I am your AI Assistant. Ask me anything about our websites, mobile apps, domains, pricing, SEO, or payment options — or leave your details for a tailored quote!",
+    ai_welcome_ar:
+      map.ai_welcome_ar ||
+      "مرحباً! أنا المساعد الذكي. اسألني أي شيء عن تصميم المواقع أو تطبيقات الجوال أو حجز النطاقات أو الأسعار وطرق الدفع — أو اترك بياناتك ليتواصل معك فريقنا بعرض مخصص!",
+    ai_custom_knowledge: map.ai_custom_knowledge || "",
+    ai_openai_model: map.ai_openai_model || "gpt-4o-mini",
+    theme_preset: map.theme_preset || "indigo",
+    theme_primary: map.theme_primary || "#4f46e5",
+    theme_accent: map.theme_accent || "#10b981",
+    theme_hero_from: map.theme_hero_from || "#020617",
+    theme_hero_to: map.theme_hero_to || "#1e1b4b",
+    pricing_discount_percent: map.pricing_discount_percent || "0",
+    pricing_promo_en: map.pricing_promo_en || "",
+    pricing_promo_ar: map.pricing_promo_ar || "",
     contact_email: map.contact_email || "info@digitalcraft.jo",
     contact_phone: map.contact_phone || "+962 77 776 6212",
     office_address_en: map.office_address_en || "Amman, Jordan",

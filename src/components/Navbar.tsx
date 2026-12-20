@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Globe, Menu, MessageCircle, Sparkles, X } from "lucide-react";
-import { openWhatsAppChatBox } from "@/components/WhatsAppChatWidget";
+import { Bot, Globe, Menu, Sparkles, X } from "lucide-react";
+import { openAiAgentChat } from "@/components/AiAgentWidget";
 import type { Locale } from "@/lib/types";
 
 interface NavbarProps {
   locale: Locale;
   labels: Record<string, string>;
-  whatsappUrl: string;
 }
 
-export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
+export function Navbar({ locale, labels }: NavbarProps) {
   const pathname = usePathname() || `/${locale}`;
   const [open, setOpen] = useState(false);
 
@@ -34,7 +33,10 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href={`/${locale}`} className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-sm">
+          <div
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm"
+            style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+          >
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
@@ -59,7 +61,7 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
                 href={item.href}
                 className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-indigo-50 text-indigo-700"
+                    ? "bg-slate-100 text-slate-950"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
@@ -72,7 +74,7 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
         <div className="hidden items-center gap-2.5 md:flex">
           <Link
             href={switchedPath}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-400"
             title={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
           >
             <Globe className="h-4 w-4" />
@@ -81,16 +83,17 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
 
           <button
             type="button"
-            onClick={() => openWhatsAppChatBox()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100"
+            onClick={() => openAiAgentChat()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
           >
-            <MessageCircle className="h-4 w-4" />
-            <span>WhatsApp</span>
+            <Bot className="h-4 w-4" style={{ color: "var(--brand-primary, #4f46e5)" }} />
+            <span>{locale === "ar" ? "المساعد الذكي" : "AI Assistant"}</span>
           </button>
 
           <Link
             href={`/${locale}/order`}
-            className="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+            className="inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
           >
             {labels["nav.order_now"] || "Start Project"}
           </Link>
@@ -133,17 +136,18 @@ export function Navbar({ locale, labels, whatsappUrl }: NavbarProps) {
               type="button"
               onClick={() => {
                 setOpen(false);
-                openWhatsAppChatBox();
+                openAiAgentChat();
               }}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"
             >
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp
+              <Bot className="h-4 w-4" />
+              {locale === "ar" ? "المساعد الذكي" : "AI Assistant"}
             </button>
             <Link
               href={`/${locale}/order`}
               onClick={() => setOpen(false)}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+              style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+              className="inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold text-white"
             >
               {labels["nav.order_now"] || "Start Project"}
             </Link>

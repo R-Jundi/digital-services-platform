@@ -2,17 +2,28 @@ import type Database from "better-sqlite3";
 import bcrypt from "bcryptjs";
 
 const DEFAULT_SETTINGS: Array<[string, string, string]> = [
-  ["whatsapp_number", "00962777766212", "contact"],
+  ["ai_agent_name_en", "DigitalCraft AI Assistant", "ai"],
+  ["ai_agent_name_ar", "المساعد الذكي — ديجيتال كرافت", "ai"],
   [
-    "whatsapp_default_message_en",
-    "Hello! I am interested in building a website, mobile app, or purchasing a domain.",
-    "contact",
+    "ai_welcome_en",
+    "Hi! I'm your AI Assistant. Ask me anything about our websites, mobile apps, domains, pricing, SEO, or payment methods — or leave your details so our team can follow up with a custom quote!",
+    "ai",
   ],
   [
-    "whatsapp_default_message_ar",
-    "مرحباً! أنا مهتم ببناء موقع إلكتروني أو تطبيق جوال أو شراء نطاق.",
-    "contact",
+    "ai_welcome_ar",
+    "مرحباً! أنا المساعد الذكي. اسألني أي شيء عن تصميم المواقع أو تطبيقات الجوال أو حجز النطاقات أو الأسعار وطرق الدفع — أو اترك بياناتك ليتواصل معك فريقنا بعرض مخصص!",
+    "ai",
   ],
+  ["ai_custom_knowledge", "", "ai"],
+  ["ai_openai_model", "gpt-4o-mini", "ai"],
+  ["theme_preset", "indigo", "theme"],
+  ["theme_primary", "#4f46e5", "theme"],
+  ["theme_accent", "#10b981", "theme"],
+  ["theme_hero_from", "#020617", "theme"],
+  ["theme_hero_to", "#1e1b4b", "theme"],
+  ["pricing_discount_percent", "0", "pricing"],
+  ["pricing_promo_en", "", "pricing"],
+  ["pricing_promo_ar", "", "pricing"],
   ["contact_email", "info@digitalcraft.jo", "contact"],
   ["contact_phone", "+962 77 776 6212", "contact"],
   ["office_address_en", "Amman, Jordan — Serving Clients Worldwide", "contact"],
@@ -75,7 +86,8 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   ["hero.subtitle", "hero", "From lightning-fast bilingual websites to native-grade iOS & Android apps and instant domain registration — engineered for Google SEO, conversion, and scale.", "من المواقع ثنائية اللغة فائقة السرعة إلى تطبيقات iOS و Android الاحترافية وحجز النطاقات — مصممة لتصدر نتائج جوجل وزيادة مبيعاتك.", "Hero description paragraph"],
   ["hero.cta_primary", "hero", "Explore Services & Pricing", "استكشف الخدمات والأسعار", "Hero primary button"],
   ["hero.cta_secondary", "hero", "View Sample Websites", "شاهد نماذج المواقع", "Hero secondary button"],
-  ["hero.cta_whatsapp", "hero", "Chat on WhatsApp", "تحدث عبر واتساب", "Hero WhatsApp button"],
+  ["hero.cta_ai", "hero", "Ask AI Assistant", "تحدث مع المساعد الذكي", "Hero AI Assistant button"],
+  ["ai.tooltip", "common", "Ask AI Assistant", "تحدث مع المساعد الذكي", "Floating AI Assistant button label"],
 
   // Trust / Stats
   ["stats.projects_value", "hero", "180+", "+180", "Metric 1 value"],
@@ -85,7 +97,7 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   ["stats.delivery_value", "hero", "7 Days", "7 أيام", "Metric 3 value"],
   ["stats.delivery_label", "hero", "Fast Turnaround Launch", "سرعة التسليم والإطلاق", "Metric 3 label"],
   ["stats.support_value", "hero", "24/7", "24/7", "Metric 4 value"],
-  ["stats.support_label", "hero", "Direct WhatsApp Support", "دعم مباشر عبر واتساب", "Metric 4 label"],
+  ["stats.support_label", "hero", "AI Assistant & Team Follow-Up", "مساعد ذكي ومتابعة مستمرة", "Metric 4 label"],
 
   // Services
   ["services.section_badge", "services", "Our Core Offerings", "خدماتنا الأساسية", "Services section badge"],
@@ -124,7 +136,7 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
 
   // Contact
   ["contact.title", "contact", "Let's Build Something Remarkable Together", "لنبني معاً مشروعك الرقمي القادم", "Contact page heading"],
-  ["contact.subtitle", "contact", "Have a custom website, mobile app, or domain question? Send us a message or chat instantly on WhatsApp.", "هل لديك فكرة موقع أو تطبيق مخصص أو استفسار عن النطاقات؟ أرسل لنا رسالة أو تواصل معنا فوراً على واتساب.", "Contact page subtitle"],
+  ["contact.subtitle", "contact", "Have a custom website, mobile app, or domain question? Send us a message or chat instantly with our AI Assistant.", "هل لديك فكرة موقع أو تطبيق مخصص أو استفسار عن النطاقات؟ أرسل لنا رسالة أو تحدث فوراً مع المساعد الذكي.", "Contact page subtitle"],
   ["contact.send_btn", "contact", "Send Message", "إرسال الرسالة", "Contact form submit button"],
 
   // Footer

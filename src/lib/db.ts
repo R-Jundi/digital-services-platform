@@ -167,16 +167,37 @@ function initSchema(db: Database.Database) {
       name TEXT NOT NULL,
       email TEXT NOT NULL,
       phone TEXT NOT NULL DEFAULT '',
+      company TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT 'contact_form',
       service_interest TEXT NOT NULL DEFAULT '',
       budget_range TEXT NOT NULL DEFAULT '',
       message TEXT NOT NULL,
+      transcript TEXT NOT NULL DEFAULT '',
       locale TEXT NOT NULL DEFAULT 'en',
       status TEXT NOT NULL DEFAULT 'new',
+      follow_up_date TEXT NOT NULL DEFAULT '',
       admin_notes TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  // Safe migrations for existing SQLite databases
+  const cols = (
+    db.prepare("PRAGMA table_info(contact_inquiries)").all() as Array<{ name: string }>
+  ).map((c) => c.name);
+  if (!cols.includes("company")) {
+    db.exec("ALTER TABLE contact_inquiries ADD COLUMN company TEXT NOT NULL DEFAULT ''");
+  }
+  if (!cols.includes("source")) {
+    db.exec("ALTER TABLE contact_inquiries ADD COLUMN source TEXT NOT NULL DEFAULT 'contact_form'");
+  }
+  if (!cols.includes("transcript")) {
+    db.exec("ALTER TABLE contact_inquiries ADD COLUMN transcript TEXT NOT NULL DEFAULT ''");
+  }
+  if (!cols.includes("follow_up_date")) {
+    db.exec("ALTER TABLE contact_inquiries ADD COLUMN follow_up_date TEXT NOT NULL DEFAULT ''");
+  }
 }
 
 export function getDb(): Database.Database {

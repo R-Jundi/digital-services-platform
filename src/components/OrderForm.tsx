@@ -3,17 +3,18 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
+  Bot,
   Building2,
   CheckCircle2,
   CreditCard,
   Landmark,
   Loader2,
-  MessageCircle,
   Receipt,
   ShieldCheck,
   Smartphone,
   Wallet,
 } from "lucide-react";
+import { openAiAgentChat } from "@/components/AiAgentWidget";
 import type {
   Currency,
   Locale,
@@ -72,7 +73,6 @@ export function OrderForm({
     amount: number;
     currency: string;
     payment_status: string;
-    whatsapp_url: string;
     payment_method: PaymentMethodRecord;
   } | null>(null);
 
@@ -198,19 +198,24 @@ export function OrderForm({
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={confirmation.whatsapp_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
+          <button
+            type="button"
+            onClick={() =>
+              openAiAgentChat(
+                isAr
+                  ? `لدي استفسار حول طلبي رقم ${confirmation.order_number}`
+                  : `I have a question about my order ${confirmation.order_number}`
+              )
+            }
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
           >
-            <MessageCircle className="h-5 w-5" />
+            <Bot className="h-5 w-5" />
             <span>
               {isAr
-                ? "تأكيد الطلب وإرسال الإيصال عبر واتساب"
-                : "Confirm & Send Receipt via WhatsApp"}
+                ? "استفسر عن طلبك عبر المساعد الذكي"
+                : "Ask AI Assistant About Your Order"}
             </span>
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => setConfirmation(null)}
