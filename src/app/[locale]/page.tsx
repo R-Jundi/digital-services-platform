@@ -105,7 +105,7 @@ export default async function HomePage({
         <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:px-8 lg:pt-8 lg:pb-16">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left Editorial Typography */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-md bg-black/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-xs">
                 <Sparkles className="h-3.5 w-3.5 text-[#f3d5a5]" />
                 {labels["hero.badge"]}
@@ -127,25 +127,25 @@ export default async function HomePage({
                 {labels["hero.subtitle"]}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:flex-nowrap">
                 <Link
                   href={`/${locale}/services`}
                   style={{ backgroundColor: "var(--brand-primary, #B8925A)" }}
-                  className="inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:opacity-90"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:opacity-90"
                 >
                   <span>{labels["hero.cta_primary"]}</span>
-                  <ArrowIcon className="h-4 w-4" />
+                  <ArrowIcon className="h-4 w-4 shrink-0" />
                 </Link>
                 <Link
                   href={`/${locale}/portfolio`}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#13223A] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#1c3254]"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-[#13223A] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#1c3254]"
                 >
                   <span>{labels["hero.cta_secondary"]}</span>
                 </Link>
                 <AiAgentTriggerButton
-                  className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-white/10 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/20"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-white/40 bg-white/10 px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/20"
                 >
-                  <Bot className="h-4 w-4" />
+                  <Bot className="h-4 w-4 shrink-0" />
                   <span>
                     {labels["hero.cta_ai"] ||
                       (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
@@ -155,7 +155,7 @@ export default async function HomePage({
             </div>
 
             {/* Right Isometric Tilted Showcase Cards (Business Consult Signature) */}
-            <div className="hidden lg:col-span-6 lg:block">
+            <div className="hidden lg:col-span-5 lg:block">
               <div className="relative mx-auto max-w-xl">
                 <div className="grid grid-cols-2 gap-4 -rotate-6 scale-105">
                   {portfolio.slice(0, 4).map((item, idx) => {
