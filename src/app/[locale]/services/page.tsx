@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
-import { getLabelMap, getServices, getSiteSettings } from "@/lib/data";
+import {
+  getLabelDisplayMap,
+  getLabelMap,
+  getServices,
+  getSiteSettings,
+  labelLineClass,
+} from "@/lib/data";
 import { buildLocaleMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
@@ -30,20 +36,29 @@ export default async function ServicesPage({
   const { locale: raw } = await params;
   const locale: Locale = raw === "ar" ? "ar" : "en";
   const labels = getLabelMap(locale);
+  const labelDisplay = getLabelDisplayMap();
   const services = getServices({ activeOnly: true });
   const settings = getSiteSettings();
   const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
+      <div>
         <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
           {labels["services.section_badge"]}
         </span>
-        <h1 className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+        <h1
+          className={`mt-3 text-3xl font-black text-slate-900 sm:text-4xl ${labelLineClass(
+            labelDisplay["services.section_title"]
+          )}`}
+        >
           {labels["services.section_title"]}
         </h1>
-        <p className="mt-3 text-base text-slate-600">
+        <p
+          className={`mt-3 text-base text-slate-600 ${labelLineClass(
+            labelDisplay["services.section_subtitle"]
+          )}`}
+        >
           {labels["services.section_subtitle"]}
         </p>
       </div>

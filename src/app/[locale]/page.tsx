@@ -18,11 +18,13 @@ import { DomainChecker } from "@/components/DomainChecker";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
 import { ServiceCatalog } from "@/components/ServiceCatalog";
 import {
+  getLabelDisplayMap,
   getLabelMap,
   getPaymentMethods,
   getPortfolioSamples,
   getServices,
   getSiteSettings,
+  labelLineClass,
 } from "@/lib/data";
 import { buildLocaleMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
@@ -50,6 +52,7 @@ export default async function HomePage({
 
   const settings = getSiteSettings();
   const labels = getLabelMap(locale);
+  const labelDisplay = getLabelDisplayMap();
   const services = getServices({ activeOnly: true });
   const portfolio = getPortfolioSamples(true);
   const paymentMethods = getPaymentMethods(true);
@@ -114,11 +117,19 @@ export default async function HomePage({
               {labels["hero.badge"]}
             </span>
 
-            <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.15]">
+            <h1
+              className={`mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.15] ${labelLineClass(
+                labelDisplay["hero.title"]
+              )}`}
+            >
               {labels["hero.title"]}
             </h1>
 
-            <p className="mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p
+              className={`mx-auto mt-6 text-base leading-relaxed text-slate-300 sm:text-lg ${labelLineClass(
+                labelDisplay["hero.subtitle"]
+              )}`}
+            >
               {labels["hero.subtitle"]}
             </p>
 
@@ -228,14 +239,22 @@ export default async function HomePage({
       {/* Services Section */}
       <section className="border-t border-slate-200/80 bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div>
             <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
               {labels["services.section_badge"]}
             </span>
-            <h2 className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+            <h2
+              className={`mt-3 text-3xl font-black text-slate-900 sm:text-4xl ${labelLineClass(
+                labelDisplay["services.section_title"]
+              )}`}
+            >
               {labels["services.section_title"]}
             </h2>
-            <p className="mt-3 text-base text-slate-600">
+            <p
+              className={`mt-3 text-base text-slate-600 ${labelLineClass(
+                labelDisplay["services.section_subtitle"]
+              )}`}
+            >
               {labels["services.section_subtitle"]}
             </p>
           </div>
@@ -256,14 +275,22 @@ export default async function HomePage({
       <section className="border-t border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
+            <div className="flex-1 min-w-[280px]">
               <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                 {labels["portfolio.section_badge"]}
               </span>
-              <h2 className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+              <h2
+                className={`mt-3 text-3xl font-black text-slate-900 sm:text-4xl ${labelLineClass(
+                  labelDisplay["portfolio.section_title"]
+                )}`}
+              >
                 {labels["portfolio.section_title"]}
               </h2>
-              <p className="mt-3 text-base text-slate-600">
+              <p
+                className={`mt-3 text-base text-slate-600 ${labelLineClass(
+                  labelDisplay["portfolio.section_subtitle"]
+                )}`}
+              >
                 {labels["portfolio.section_subtitle"]}
               </p>
             </div>
@@ -297,10 +324,18 @@ export default async function HomePage({
                   <CreditCard className="h-3.5 w-3.5" />
                   <span>{isAr ? "طرق الدفع المعتمدة" : "Trusted Payment Options"}</span>
                 </div>
-                <h2 className="mt-3 text-2xl font-black sm:text-3xl">
+                <h2
+                  className={`mt-3 text-2xl font-black sm:text-3xl ${labelLineClass(
+                    labelDisplay["payments.section_title"]
+                  )}`}
+                >
                   {labels["payments.section_title"]}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                <p
+                  className={`mt-2.5 text-sm leading-relaxed text-slate-300 ${labelLineClass(
+                    labelDisplay["payments.section_subtitle"]
+                  )}`}
+                >
                   {labels["payments.section_subtitle"]}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

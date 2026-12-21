@@ -18,17 +18,19 @@ export async function PUT(request: Request) {
     key: string;
     value_en: string;
     value_ar: string;
+    display_lines?: string;
     category?: string;
     description?: string;
   }> = Array.isArray(body.labels) ? body.labels : [body];
 
   const db = getDb();
   const stmt = db.prepare(`
-    INSERT INTO labels (key, category, value_en, value_ar, description, updated_at)
-    VALUES (?, ?, ?, ?, ?, datetime('now'))
+    INSERT INTO labels (key, category, value_en, value_ar, description, display_lines, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
     ON CONFLICT(key) DO UPDATE SET
       value_en = excluded.value_en,
       value_ar = excluded.value_ar,
+      display_lines = COALESCE(NULLIF(excluded.display_lines, ''), labels.display_lines),
       category = COALESCE(NULLIF(excluded.category, ''), labels.category),
       description = COALESCE(NULLIF(excluded.description, ''), labels.description),
       updated_at = datetime('now')
@@ -42,7 +44,8 @@ export async function PUT(request: Request) {
         item.category || "common",
         item.value_en ?? "",
         item.value_ar ?? "",
-        item.description || ""
+        item.description || "",
+        item.display_lines || "auto"
       );
     }
   });

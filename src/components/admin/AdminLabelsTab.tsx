@@ -9,7 +9,9 @@ export function AdminLabelsTab() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
-  const [dirty, setDirty] = useState<Record<string, { value_en: string; value_ar: string }>>({});
+  const [dirty, setDirty] = useState<
+    Record<string, { value_en: string; value_ar: string; display_lines: string }>
+  >({});
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
 
@@ -41,7 +43,11 @@ export function AdminLabelsTab() {
     );
   });
 
-  function updateField(key: string, field: "value_en" | "value_ar", val: string) {
+  function updateField(
+    key: string,
+    field: "value_en" | "value_ar" | "display_lines",
+    val: string
+  ) {
     const orig = labels.find((l) => l.key === key);
     if (!orig) return;
     setDirty((prev) => ({
@@ -49,6 +55,7 @@ export function AdminLabelsTab() {
       [key]: {
         value_en: prev[key]?.value_en ?? orig.value_en,
         value_ar: prev[key]?.value_ar ?? orig.value_ar,
+        display_lines: prev[key]?.display_lines ?? orig.display_lines ?? "auto",
         [field]: val,
       },
     }));
@@ -62,6 +69,7 @@ export function AdminLabelsTab() {
       key: k,
       value_en: dirty[k].value_en,
       value_ar: dirty[k].value_ar,
+      display_lines: dirty[k].display_lines,
     }));
     const res = await fetch("/api/admin/labels", {
       method: "PUT",
@@ -153,6 +161,7 @@ export function AdminLabelsTab() {
           {filtered.map((l) => {
             const valEn = dirty[l.key]?.value_en ?? l.value_en;
             const valAr = dirty[l.key]?.value_ar ?? l.value_ar;
+            const dispLines = dirty[l.key]?.display_lines ?? l.display_lines ?? "auto";
             const isDirty = Boolean(dirty[l.key]);
 
             return (
@@ -163,12 +172,31 @@ export function AdminLabelsTab() {
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-indigo-700">
-                    {l.key}
-                  </span>
-                  <span className="text-[11px] text-slate-500">
-                    {l.description}
-                  </span>
+                  <div>
+                    <span className="font-mono text-xs font-bold text-indigo-700">
+                      {l.key}
+                    </span>
+                    <span className="ml-2 text-[11px] text-slate-500">
+                      {l.description}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <label className="text-[11px] font-bold text-slate-500">
+                      Display:
+                    </label>
+                    <select
+                      value={dispLines}
+                      onChange={(e) =>
+                        updateField(l.key, "display_lines", e.target.value)
+                      }
+                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 outline-none focus:border-indigo-500"
+                    >
+                      <option value="auto">Auto (Full / Manual Breaks)</option>
+                      <option value="1">1 Line</option>
+                      <option value="2">2 Lines (Balanced)</option>
+                      <option value="3">3 Lines</option>
+                    </select>
+                  </div>
                 </div>
                 <div className="mt-2.5 grid gap-3 md:grid-cols-2">
                   <div>

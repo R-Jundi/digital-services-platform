@@ -93,6 +93,28 @@ export function getLabelMap(locale: Locale): Record<string, string> {
   return dict;
 }
 
+export function getLabelDisplayMap(): Record<string, string> {
+  const rows = getAllLabels();
+  const dict: Record<string, string> = {};
+  for (const r of rows) {
+    dict[r.key] = r.display_lines || "auto";
+  }
+  return dict;
+}
+
+export function labelLineClass(mode?: string): string {
+  switch (mode) {
+    case "1":
+      return "whitespace-pre-line line-clamp-1 max-w-none";
+    case "2":
+      return "whitespace-pre-line line-clamp-2 [text-wrap:balance] max-w-3xl";
+    case "3":
+      return "whitespace-pre-line line-clamp-3";
+    default:
+      return "whitespace-pre-line";
+  }
+}
+
 export function normalizeWhatsAppNumber(raw: string): string {
   const digits = raw.replace(/\D/g, "");
   if (digits.startsWith("00")) return digits.slice(2);

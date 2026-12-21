@@ -198,6 +198,13 @@ function initSchema(db: Database.Database) {
   if (!cols.includes("follow_up_date")) {
     db.exec("ALTER TABLE contact_inquiries ADD COLUMN follow_up_date TEXT NOT NULL DEFAULT ''");
   }
+
+  const labelCols = (
+    db.prepare("PRAGMA table_info(labels)").all() as Array<{ name: string }>
+  ).map((c) => c.name);
+  if (!labelCols.includes("display_lines")) {
+    db.exec("ALTER TABLE labels ADD COLUMN display_lines TEXT NOT NULL DEFAULT 'auto'");
+  }
 }
 
 export function getDb(): Database.Database {

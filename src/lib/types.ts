@@ -45,12 +45,15 @@ export interface SiteSettings {
   google_analytics_id: string;
 }
 
+export type LabelDisplayLines = "auto" | "1" | "2" | "3";
+
 export interface LabelRecord {
   key: string;
   category: string;
   value_en: string;
   value_ar: string;
   description: string;
+  display_lines?: LabelDisplayLines;
   updated_at: string;
 }
 
