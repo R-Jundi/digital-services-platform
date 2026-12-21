@@ -189,15 +189,15 @@ export function PortfolioShowcase({
                       setViewport(item.category === "mobile_app" ? "mobile" : "desktop");
                       setSelected(item);
                     }}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-indigo-400"
+                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-slate-50 px-3 text-[11px] font-bold text-slate-800 transition hover:border-indigo-400"
                   >
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-3.5 w-3.5 shrink-0" />
                     <span>{isAr ? "معاينة الموقع" : "Live Website"}</span>
                   </button>
                   <Link
                     href={`/${locale}/demo/${encodeURIComponent(item.slug)}`}
                     target="_blank"
-                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-indigo-400"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 transition hover:border-indigo-400"
                     title={isAr ? "فتح في نافذة كاملة" : "Open Fullscreen"}
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -205,10 +205,12 @@ export function PortfolioShowcase({
                   <Link
                     href={`/${locale}/order?sample=${encodeURIComponent(item.slug)}`}
                     style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white transition hover:opacity-90"
+                    className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-xl px-2.5 text-[11px] font-bold text-white transition hover:opacity-90"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>{labels["portfolio.request_similar"] || "Build Similar"}</span>
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    <span className="truncate">
+                      {labels["portfolio.request_similar"] || "Build Similar"}
+                    </span>
                   </Link>
                 </div>
               </div>
