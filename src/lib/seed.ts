@@ -16,6 +16,7 @@ const DEFAULT_SETTINGS: Array<[string, string, string]> = [
   ],
   ["ai_custom_knowledge", "", "ai"],
   ["ai_openai_model", "gpt-4o-mini", "ai"],
+  ["theme_mode", "obsidian", "theme"],
   ["theme_preset", "indigo", "theme"],
   ["theme_primary", "#4f46e5", "theme"],
   ["theme_accent", "#10b981", "theme"],

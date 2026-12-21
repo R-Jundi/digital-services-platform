@@ -42,6 +42,7 @@ export function getSiteSettings(): SiteSettings {
       "مرحباً! أنا المساعد الذكي. اسألني أي شيء عن تصميم المواقع أو تطبيقات الجوال أو حجز النطاقات أو الأسعار وطرق الدفع — أو اترك بياناتك ليتواصل معك فريقنا بعرض مخصص!",
     ai_custom_knowledge: map.ai_custom_knowledge || "",
     ai_openai_model: map.ai_openai_model || "gpt-4o-mini",
+    theme_mode: (map.theme_mode as SiteSettings["theme_mode"]) || "obsidian",
     theme_preset: map.theme_preset || "indigo",
     theme_primary: map.theme_primary || "#4f46e5",
     theme_accent: map.theme_accent || "#10b981",

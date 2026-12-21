@@ -181,7 +181,7 @@ export function AdminDashboard({ adminEmail }: { adminEmail: string }) {
   ];
 
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div data-surface="obsidian" className="flex min-h-screen bg-[#070b14]">
       {/* Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-950 text-slate-300 lg:flex">
         <div className="flex items-center gap-2.5 border-b border-slate-800 px-5 py-4">

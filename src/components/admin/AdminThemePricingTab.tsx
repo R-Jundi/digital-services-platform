@@ -1,8 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Palette, Percent, Save } from "lucide-react";
-import type { Currency, SiteSettings } from "@/lib/types";
+import { Check, Moon, Palette, Percent, Save } from "lucide-react";
+import type { Currency, SiteSettings, ThemeMode } from "@/lib/types";
+
+const SURFACE_MODES: Array<{
+  id: ThemeMode;
+  name: string;
+  desc: string;
+  bg: string;
+  card: string;
+  border: string;
+}> = [
+  {
+    id: "obsidian",
+    name: "Obsidian Dark",
+    desc: "Deep dark slate & luminous cards",
+    bg: "#070b14",
+    card: "#0f172a",
+    border: "#1e293b",
+  },
+  {
+    id: "midnight",
+    name: "Midnight Navy",
+    desc: "Rich royal navy executive surfaces",
+    bg: "#050b1c",
+    card: "#0d1a3b",
+    border: "#1d3363",
+  },
+  {
+    id: "charcoal",
+    name: "Warm Charcoal",
+    desc: "Modern neutral graphite dark mode",
+    bg: "#0e0e11",
+    card: "#1a1a20",
+    border: "#2c2c36",
+  },
+  {
+    id: "light",
+    name: "Clean Light",
+    desc: "Classic bright white & slate",
+    bg: "#f8fafc",
+    card: "#ffffff",
+    border: "#cbd5e1",
+  },
+];
 
 const THEME_PRESETS = [
   {
@@ -90,6 +132,50 @@ export function AdminThemePricingTab({
           {saved ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
           <span>{saved ? "Applied Live!" : "Save Theme & Pricing"}</span>
         </button>
+      </div>
+
+      {/* Surface Mode Selector */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+        <div className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+          <Moon className="h-5 w-5 text-indigo-500" />
+          <span>Website Surface Mode (Dark / Midnight / Charcoal / Light)</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SURFACE_MODES.map((m) => {
+            const active = (settings.theme_mode || "obsidian") === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => onChange({ ...settings, theme_mode: m.id })}
+                className={`rounded-xl border p-3.5 text-left transition ${
+                  active
+                    ? "border-indigo-500 ring-1 ring-indigo-500"
+                    : "border-slate-200 hover:border-indigo-400"
+                }`}
+              >
+                <div
+                  className="mb-2.5 flex h-10 items-center justify-center rounded-lg border p-2"
+                  style={{ backgroundColor: m.bg, borderColor: m.border }}
+                >
+                  <div
+                    className="h-4 w-full rounded"
+                    style={{ backgroundColor: m.card, border: `1px solid ${m.border}` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-bold text-slate-900">{m.name}</span>
+                  {active && (
+                    <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                      Active
+                    </span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-[11px] text-slate-500">{m.desc}</p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Theme Presets & Colors */}

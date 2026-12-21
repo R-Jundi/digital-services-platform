@@ -1,6 +1,8 @@
 export type Locale = "en" | "ar";
 export type Currency = "USD" | "JOD";
 
+export type ThemeMode = "obsidian" | "midnight" | "charcoal" | "light";
+
 export interface SiteSettings {
   whatsapp_number: string;
   whatsapp_default_message_en: string;
@@ -11,6 +13,7 @@ export interface SiteSettings {
   ai_welcome_ar: string;
   ai_custom_knowledge: string;
   ai_openai_model: string;
+  theme_mode: ThemeMode;
   theme_preset: string;
   theme_primary: string;
   theme_accent: string;

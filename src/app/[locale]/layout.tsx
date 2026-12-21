@@ -28,18 +28,21 @@ export default async function LocaleLayout({
   const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   const themeVars = {
-    "--brand-primary": settings.theme_primary || "#4f46e5",
+    "--brand-primary": settings.theme_primary || "#6366f1",
     "--brand-accent": settings.theme_accent || "#10b981",
     "--hero-from": settings.theme_hero_from || "#020617",
     "--hero-to": settings.theme_hero_to || "#1e1b4b",
   } as React.CSSProperties;
 
+  const surfaceMode = settings.theme_mode || "obsidian";
+
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
       lang={locale}
+      data-surface={surfaceMode}
       style={themeVars}
-      className={`flex min-h-screen flex-col ${isAr ? "font-arabic" : "font-latin"}`}
+      className={`site-shell flex min-h-screen flex-col ${isAr ? "font-arabic" : "font-latin"}`}
     >
       {(promoText || discountPct > 0) && (
         <div
