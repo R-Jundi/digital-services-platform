@@ -4,8 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Bot,
-  CheckCircle2,
-  CreditCard,
   Globe,
   Search,
   ShieldCheck,
@@ -16,11 +14,9 @@ import {
 import { AiAgentTriggerButton } from "@/components/AiAgentWidget";
 import { DomainChecker } from "@/components/DomainChecker";
 import { PortfolioShowcase } from "@/components/PortfolioShowcase";
-import { ServiceCatalog } from "@/components/ServiceCatalog";
 import {
   getLabelDisplayMap,
   getLabelMap,
-  getPaymentMethods,
   getPortfolioSamples,
   getServices,
   getSiteSettings,
@@ -56,8 +52,6 @@ export default async function HomePage({
   const labelDisplay = getLabelDisplayMap();
   const services = getServices({ activeOnly: true });
   const portfolio = getPortfolioSamples(true);
-  const paymentMethods = getPaymentMethods(true);
-  const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   const baseUrl = settings.seo_site_url.replace(/\/$/, "");
   const jsonLd = {
@@ -342,106 +336,6 @@ export default async function HomePage({
               <span>{isAr ? "عرض جميع النماذج" : "View All Sample Websites"}</span>
               <ArrowIcon className="h-4 w-4" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section (Centered Gold-Kicker Business Consult Style) */}
-      <section className="border-t border-[#DFDBD2] bg-white py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto text-center">
-            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#B8925A]">
-              {labels["services.section_badge"]}
-            </span>
-            <h2
-              className={`mt-2 text-3xl font-black uppercase tracking-tight text-slate-900 sm:text-4xl ${labelLineClass(
-                labelDisplay["services.section_title"]
-              )}`}
-            >
-              {labels["services.section_title"]}
-            </h2>
-            <p
-              className={`mx-auto mt-3 text-base text-slate-600 ${labelLineClass(
-                labelDisplay["services.section_subtitle"]
-              )}`}
-            >
-              {labels["services.section_subtitle"]}
-            </p>
-          </div>
-
-          <div className="mt-12">
-            <ServiceCatalog
-              locale={locale}
-              labels={labels}
-              services={services}
-              defaultCurrency={settings.default_currency}
-              discountPercent={discountPct}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Payment Methods Trust Banner */}
-      <section className="border-t border-[#DFDBD2] bg-slate-50 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-[#13223A] p-8 text-white shadow-xl sm:p-12">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-indigo-200">
-                  <CreditCard className="h-3.5 w-3.5" />
-                  <span>{isAr ? "طرق الدفع المعتمدة" : "Trusted Payment Options"}</span>
-                </div>
-                <h2
-                  className={`mt-3 text-2xl font-black sm:text-3xl ${labelLineClass(
-                    labelDisplay["payments.section_title"]
-                  )}`}
-                >
-                  {labels["payments.section_title"]}
-                </h2>
-                <p
-                  className={`mt-2.5 text-sm leading-relaxed text-slate-300 ${labelLineClass(
-                    labelDisplay["payments.section_subtitle"]
-                  )}`}
-                >
-                  {labels["payments.section_subtitle"]}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    href={`/${locale}/order`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-100"
-                  >
-                    <span>{labels["nav.order_now"]}</span>
-                    <ArrowIcon className="h-4 w-4" />
-                  </Link>
-                  <AiAgentTriggerButton className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">
-                    <Bot className="h-4 w-4" />
-                    <span>
-                      {labels["hero.cta_ai"] ||
-                        (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
-                    </span>
-                  </AiAgentTriggerButton>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-6">
-                {paymentMethods.map((pm) => (
-                  <div
-                    key={pm.code}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-                    <div>
-                      <div className="text-sm font-bold text-white">
-                        {isAr ? pm.name_ar : pm.name_en}
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-300">
-                        {isAr ? pm.description_ar : pm.description_en}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
