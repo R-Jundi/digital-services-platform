@@ -149,8 +149,8 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   [
     "disclaimer.footer",
     "legal",
-    "Legal Disclaimer: All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Third-party payment trademarks (PayPal, Visa, Mastercard, CliQ, eFAWATEERcom) belong to their respective owners. Stock imagery and demo sites are for illustrative showcase only.",
-    "إخلاء مسؤولية قانوني: جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. جميع العلامات التجارية لبوابات الدفع (PayPal و Visa و Mastercard و CliQ و eFAWATEERcom) مملوكة لأصحابها، والمواقع النموذجية والصور لأغراض العرض التوضيحي فقط.",
+    "All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Stock imagery and demo sites are for illustrative showcase only.",
+    "جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. المواقع النموذجية والصور المعروضة هي لأغراض العرض التوضيحي فقط.",
     "General legal disclaimer shown in the site footer",
   ],
 

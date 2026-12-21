@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { AiAgentWidget } from "@/components/AiAgentWidget";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { getLabelMap, getPaymentMethods, getSiteSettings } from "@/lib/data";
+import { getLabelMap, getSiteSettings } from "@/lib/data";
 import type { Locale } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,6 @@ export default async function SiteShellLayout({
 
   const settings = getSiteSettings();
   const labels = getLabelMap(locale);
-  const paymentMethods = getPaymentMethods(true);
   const promoText = isAr ? settings.pricing_promo_ar : settings.pricing_promo_en;
   const discountPct = Number(settings.pricing_discount_percent) || 0;
 
@@ -65,7 +64,6 @@ export default async function SiteShellLayout({
         locale={locale}
         labels={labels}
         settings={settings}
-        paymentMethods={paymentMethods}
       />
       <AiAgentWidget
         locale={locale}

@@ -1,26 +1,24 @@
 import Link from "next/link";
 import { Bot, Mail, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import { AiAgentTriggerButton } from "@/components/AiAgentWidget";
-import type { Locale, PaymentMethodRecord, SiteSettings } from "@/lib/types";
+import type { Locale, SiteSettings } from "@/lib/types";
 
 interface FooterProps {
   locale: Locale;
   labels: Record<string, string>;
   settings: SiteSettings;
-  paymentMethods: PaymentMethodRecord[];
 }
 
 export function Footer({
   locale,
   labels,
   settings,
-  paymentMethods,
 }: FooterProps) {
   const isAr = locale === "ar";
   return (
     <footer className="border-t border-[#B8925A]/25 bg-[#13223A] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
               <div
@@ -86,27 +84,6 @@ export function Footer({
 
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-white">
-              {isAr ? "طرق الدفع المعتمدة" : "Accepted Payments"}
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {paymentMethods.map((pm) => (
-                <span
-                  key={pm.code}
-                  className="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-200"
-                >
-                  {isAr ? pm.name_ar : pm.name_en}
-                </span>
-              ))}
-            </div>
-            <p className="mt-4 text-xs text-slate-400">
-              {isAr
-                ? "جميع الطلبات تشمل فاتورة رسمية وتتبعاً مباشراً لحالة الدفع."
-                : "Every order includes an official reference and transparent payment tracking."}
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
               {labels["nav.contact"]}
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -146,8 +123,8 @@ export function Footer({
           </strong>
           {labels["disclaimer.footer"] ||
             (isAr
-              ? "جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. جميع العلامات التجارية لبوابات الدفع مملوكة لأصحابها، والمواقع النموذجية والصور لأغراض العرض التوضيحي فقط."
-              : "All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Third-party payment trademarks belong to their respective owners. Stock imagery and demo sites are for illustrative showcase only.")}
+              ? "جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. المواقع النموذجية والصور المعروضة هي لأغراض العرض التوضيحي فقط."
+              : "All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Stock imagery and demo sites are for illustrative showcase only.")}
         </div>
 
         <div className="mt-6 flex items-center justify-center border-t border-slate-800 pt-6 text-xs text-slate-500">
