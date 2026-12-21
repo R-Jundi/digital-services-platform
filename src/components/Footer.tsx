@@ -150,22 +150,11 @@ export function Footer({
               : "All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Third-party payment trademarks belong to their respective owners. Stock imagery and demo sites are for illustrative showcase only.")}
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-6 flex items-center justify-center border-t border-slate-800 pt-6 text-xs text-slate-500">
           <p>
             © {new Date().getFullYear()} {labels["brand.name"] || "DigitalCraft"}.{" "}
             {labels["footer.rights"]}
           </p>
-          <div className="flex items-center gap-4">
-            <Link href="/en" className="hover:text-slate-300">
-              English
-            </Link>
-            <Link href="/ar" className="hover:text-slate-300">
-              العربية
-            </Link>
-            <Link href="/admin" className="hover:text-slate-300">
-              {isAr ? "لوحة الإدارة" : "Admin"}
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
