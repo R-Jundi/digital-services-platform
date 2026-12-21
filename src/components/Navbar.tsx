@@ -40,10 +40,10 @@ export function Navbar({ locale, labels }: NavbarProps) {
             <Sparkles className="h-5 w-5" />
           </div>
           <div className="whitespace-nowrap">
-            <div className="text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+            <div className="nav-brand-title text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
               {labels["brand.name"] || "DigitalCraft"}
             </div>
-            <div className="text-xs font-medium text-slate-500">
+            <div className="nav-brand-sub text-xs font-medium text-slate-500">
               {labels["brand.tagline"] || "Web, Mobile & Domains"}
             </div>
           </div>
@@ -61,8 +61,8 @@ export function Navbar({ locale, labels }: NavbarProps) {
                 href={item.href}
                 className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-slate-100 text-slate-950"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "nav-active-link bg-slate-100 text-slate-950"
+                    : "text-slate-600 hover:bg-white/10 hover:text-slate-900"
                 }`}
               >
                 {item.label}
@@ -74,7 +74,7 @@ export function Navbar({ locale, labels }: NavbarProps) {
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
             href={switchedPath}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-400"
+            className="nav-pill-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:border-slate-400"
             title={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
           >
             <Globe className="h-4 w-4 shrink-0" />
@@ -84,16 +84,16 @@ export function Navbar({ locale, labels }: NavbarProps) {
           <button
             type="button"
             onClick={() => openAiAgentChat()}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+            className="nav-pill-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
           >
-            <Bot className="h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #4f46e5)" }} />
+            <Bot className="h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #B8925A)" }} />
             <span>{locale === "ar" ? "المساعد الذكي" : "AI Assistant"}</span>
           </button>
 
           <Link
             href={`/${locale}/order`}
-            style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
-            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+            style={{ backgroundColor: "var(--brand-primary, #B8925A)" }}
+            className="inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm transition hover:opacity-90"
           >
             {labels["nav.order_now"] || "Start Project"}
           </Link>

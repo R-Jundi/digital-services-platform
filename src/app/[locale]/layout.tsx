@@ -28,13 +28,13 @@ export default async function LocaleLayout({
   const discountPct = Number(settings.pricing_discount_percent) || 0;
 
   const themeVars = {
-    "--brand-primary": settings.theme_primary || "#6366f1",
-    "--brand-accent": settings.theme_accent || "#10b981",
-    "--hero-from": settings.theme_hero_from || "#020617",
-    "--hero-to": settings.theme_hero_to || "#1e1b4b",
+    "--brand-primary": settings.theme_primary || "#B8925A",
+    "--brand-accent": settings.theme_accent || "#13223A",
+    "--hero-from": settings.theme_hero_from || "#95938D",
+    "--hero-to": settings.theme_hero_to || "#7D7B75",
   } as React.CSSProperties;
 
-  const surfaceMode = settings.theme_mode || "obsidian";
+  const surfaceMode = settings.theme_mode || "consult";
   const layoutWidth = settings.layout_width || "wide";
   const lineMode = settings.layout_line_mode || "single";
   const cardView = settings.layout_card_view || "grid_3";

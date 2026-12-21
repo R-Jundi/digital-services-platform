@@ -3,12 +3,82 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #070b14;
+    background-color: #EFECE6;
   }
 
   body {
-    @apply bg-[#070b14] text-slate-100 antialiased;
+    @apply bg-[#EFECE6] text-[#13223A] antialiased;
   }
+}
+
+/* ==========================================================================
+   Executive Business Consult Surface (TransFunnel-Inspired Navy, Ivory & Gold)
+   ========================================================================== */
+[data-surface="consult"] {
+  background-color: #EFECE6;
+  color: #13223A;
+}
+
+[data-surface="consult"] header {
+  background-color: #13223A !important;
+  border-color: rgba(184, 146, 90, 0.28) !important;
+  color: #ffffff !important;
+}
+
+[data-surface="consult"] header a,
+[data-surface="consult"] header button {
+  color: #e2e8f0;
+}
+
+[data-surface="consult"] header a:hover,
+[data-surface="consult"] header button:hover {
+  color: #ffffff;
+}
+
+[data-surface="consult"] header .nav-brand-title {
+  color: #ffffff !important;
+}
+
+[data-surface="consult"] header .nav-brand-sub {
+  color: #cbd5e1 !important;
+}
+
+[data-surface="consult"] header .nav-pill-btn {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+[data-surface="consult"] header .nav-active-link {
+  background-color: rgba(184, 146, 90, 0.2) !important;
+  color: #f3d5a5 !important;
+}
+
+[data-surface="consult"] .bg-slate-50 {
+  background-color: #EFECE6 !important;
+}
+
+[data-surface="consult"] .bg-white {
+  background-color: #F7F5F0;
+}
+
+[data-surface="consult"] .consult-card {
+  background-color: #FFFFFF !important;
+  border-color: #E2DDD3 !important;
+}
+
+[data-surface="consult"] .text-slate-900 {
+  color: #13223A;
+}
+
+[data-surface="consult"] .bg-indigo-50,
+[data-surface="consult"] .bg-emerald-50 {
+  background-color: rgba(184, 146, 90, 0.14) !important;
+}
+
+[data-surface="consult"] .text-indigo-700,
+[data-surface="consult"] .text-emerald-700 {
+  color: #9A7540 !important;
 }
 
 .font-arabic {

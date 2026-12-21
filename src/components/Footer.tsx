@@ -18,14 +18,14 @@ export function Footer({
 }: FooterProps) {
   const isAr = locale === "ar";
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="border-t border-[#B8925A]/25 bg-[#13223A] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-white"
+                style={{ backgroundColor: "var(--brand-primary, #B8925A)" }}
               >
                 <Sparkles className="h-5 w-5" />
               </div>
@@ -33,10 +33,10 @@ export function Footer({
                 {labels["brand.name"] || "DigitalCraft"}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-300/80">
               {labels["footer.about"]}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-emerald-400">
+            <div className="inline-flex items-center gap-2 rounded-md border border-[#B8925A]/30 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#f3d5a5]">
               <ShieldCheck className="h-4 w-4" />
               <span>
                 {isAr

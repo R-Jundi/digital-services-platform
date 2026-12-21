@@ -1,7 +1,7 @@
 export type Locale = "en" | "ar";
 export type Currency = "USD" | "JOD";
 
-export type ThemeMode = "obsidian" | "midnight" | "charcoal" | "light";
+export type ThemeMode = "consult" | "obsidian" | "midnight" | "charcoal" | "light";
 export type LayoutWidth = "standard" | "wide" | "full";
 export type LayoutLineMode = "single" | "wrap";
 export type LayoutCardView = "grid_3" | "grid_4" | "grid_2" | "list";

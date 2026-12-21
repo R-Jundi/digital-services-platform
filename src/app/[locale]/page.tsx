@@ -26,6 +26,7 @@ import {
   getSiteSettings,
   labelLineClass,
 } from "@/lib/data";
+import { getRealDemoData } from "@/lib/demo-sites";
 import { buildLocaleMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
@@ -101,67 +102,110 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Section */}
+      {/* Hero Section — TransFunnel Business Consult Split Hero + Isometric Demo Gallery */}
       <section
         className="relative overflow-hidden text-white"
         style={{
           background:
-            "linear-gradient(to bottom, var(--hero-from, #020617), var(--hero-to, #1e1b4b))",
+            "linear-gradient(135deg, var(--hero-from, #95938D) 0%, var(--hero-to, #7D7B75) 100%)",
         }}
       >
-        <div className="pointer-events-none absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,#6366f1,transparent_45%),radial-gradient(circle_at_bottom_left,#10b981,transparent_40%)]" />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-4 py-1.5 text-xs font-bold text-indigo-200">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
-              {labels["hero.badge"]}
-            </span>
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Left Editorial Typography */}
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-md bg-black/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-xs">
+                <Sparkles className="h-3.5 w-3.5 text-[#f3d5a5]" />
+                {labels["hero.badge"]}
+              </span>
 
-            <h1
-              className={`mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.15] ${labelLineClass(
-                labelDisplay["hero.title"]
-              )}`}
-            >
-              {labels["hero.title"]}
-            </h1>
+              <h1
+                className={`mt-5 text-3xl font-black uppercase tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.14] ${labelLineClass(
+                  labelDisplay["hero.title"]
+                )}`}
+              >
+                {labels["hero.title"]}
+              </h1>
 
-            <p
-              className={`mx-auto mt-6 text-base leading-relaxed text-slate-300 sm:text-lg ${labelLineClass(
-                labelDisplay["hero.subtitle"]
-              )}`}
-            >
-              {labels["hero.subtitle"]}
-            </p>
+              <p
+                className={`mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg ${labelLineClass(
+                  labelDisplay["hero.subtitle"]
+                )}`}
+              >
+                {labels["hero.subtitle"]}
+              </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-              <Link
-                href={`/${locale}/services`}
-                style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:opacity-90"
-              >
-                <span>{labels["hero.cta_primary"]}</span>
-                <ArrowIcon className="h-4 w-4" />
-              </Link>
-              <Link
-                href={`/${locale}/portfolio`}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20"
-              >
-                <span>{labels["hero.cta_secondary"]}</span>
-              </Link>
-              <AiAgentTriggerButton
-                className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
-              >
-                <Bot className="h-4 w-4" />
-                <span>
-                  {labels["hero.cta_ai"] ||
-                    (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
-                </span>
-              </AiAgentTriggerButton>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href={`/${locale}/services`}
+                  style={{ backgroundColor: "var(--brand-primary, #B8925A)" }}
+                  className="inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:opacity-90"
+                >
+                  <span>{labels["hero.cta_primary"]}</span>
+                  <ArrowIcon className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={`/${locale}/portfolio`}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#13223A] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg transition hover:bg-[#1c3254]"
+                >
+                  <span>{labels["hero.cta_secondary"]}</span>
+                </Link>
+                <AiAgentTriggerButton
+                  className="inline-flex items-center gap-2 rounded-md border border-white/40 bg-white/10 px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-xs transition hover:bg-white/20"
+                >
+                  <Bot className="h-4 w-4" />
+                  <span>
+                    {labels["hero.cta_ai"] ||
+                      (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
+                  </span>
+                </AiAgentTriggerButton>
+              </div>
+            </div>
+
+            {/* Right Isometric Tilted Showcase Cards (Business Consult Signature) */}
+            <div className="hidden lg:col-span-6 lg:block">
+              <div className="relative mx-auto max-w-xl">
+                <div className="grid grid-cols-2 gap-4 -rotate-6 scale-105">
+                  {portfolio.slice(0, 4).map((item, idx) => {
+                    const demo = getRealDemoData(
+                      item.slug,
+                      item.title_en,
+                      item.title_ar
+                    );
+                    const img = item.image_url || demo.heroImage;
+                    return (
+                      <Link
+                        key={item.id}
+                        href={`/${locale}/demo/${item.slug}`}
+                        className={`group overflow-hidden rounded-lg border-2 border-white/80 bg-white shadow-2xl transition duration-300 hover:-translate-y-1 hover:shadow-black/30 ${
+                          idx % 2 === 1 ? "translate-y-6" : ""
+                        }`}
+                      >
+                        <div className="flex items-center gap-1 bg-[#13223A] px-2.5 py-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#B8925A]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                          <span className="ml-1 truncate text-[9px] font-bold uppercase tracking-wider text-white/80">
+                            {isAr ? item.title_ar : item.title_en}
+                          </span>
+                        </div>
+                        <img
+                          src={img}
+                          alt={isAr ? item.title_ar : item.title_en}
+                          className="h-36 w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                        <div className="bg-[#F7F5F0] px-3 py-2 text-[10px] font-bold text-[#13223A] truncate">
+                          {isAr ? item.summary_ar : item.summary_en}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Key Stats */}
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {/* Key Stats Strip */}
+          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { v: labels["stats.projects_value"], l: labels["stats.projects_label"] },
               { v: labels["stats.seo_value"], l: labels["stats.seo_label"] },
@@ -170,12 +214,12 @@ export default async function HomePage({
             ].map((st, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-xs"
+                className="rounded-lg border border-white/20 bg-[#13223A]/80 px-4 py-4 text-center backdrop-blur-xs"
               >
-                <div className="text-2xl font-black text-white sm:text-3xl">
+                <div className="text-2xl font-black text-[#f3d5a5] sm:text-3xl">
                   {st.v}
                 </div>
-                <div className="mt-1 text-xs font-medium text-slate-300">
+                <div className="mt-1 text-xs font-semibold text-white/85">
                   {st.l}
                 </div>
               </div>
@@ -185,13 +229,35 @@ export default async function HomePage({
       </section>
 
       {/* Domain Checker Section */}
-      <section className="mx-auto -mt-10 max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="mx-auto -mt-8 max-w-5xl px-4 sm:px-6 lg:px-8 relative z-10">
         <DomainChecker locale={locale} labels={labels} compact />
       </section>
 
-      {/* High-SEO Pillar Strip */}
+      {/* Executive 2-Column Editorial Statement Band (Business Consult Style) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid items-start gap-8 border-b border-[#DFDBD2] pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl font-black uppercase tracking-tight text-slate-900 sm:text-3xl leading-snug">
+              {isAr
+                ? "لا حاجة لخبرة برمجية — نطلق مشروعك بالكامل"
+                : "ZERO TECHNICAL HASSLE NEEDED"}
+            </h2>
+          </div>
+          <div className="lg:col-span-8 space-y-3">
+            <p className="text-lg font-extrabold leading-relaxed text-slate-900 sm:text-xl">
+              {isAr
+                ? "نجمع بين التصميم الفاخر وهندسة محركات البحث SEO وتطبيقات الجوال وحجز النطاقات مع بوابات الدفع المحلية والعالمية في منصة واحدة متكاملة."
+                : "We combine executive design, #1 Google SEO architecture, iOS & Android mobile apps, and domain registration with local & global payments under one roof."}
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600">
+              {isAr
+                ? "تحكم بموقعك بالكامل بالعربية والإنجليزية عبر لوحة إدارة فورية ومساعد ذكي يرد على استفسارات عملائك على مدار الساعة."
+                : "Manage every headline, service package, and sample website live in English & Arabic while our built-in AI Assistant answers client questions 24/7."}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
             {
               icon: Search,
@@ -219,14 +285,14 @@ export default async function HomePage({
             return (
               <div
                 key={i}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+                className="consult-card rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h2 className="mt-4 text-lg font-extrabold text-slate-900">
+                <h3 className="mt-4 text-lg font-extrabold text-slate-900">
                   {pillar.title}
-                </h2>
+                </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {pillar.desc}
                 </p>
@@ -236,22 +302,66 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="border-t border-slate-200/80 bg-white py-20">
+      {/* Sample Websites Marketing Showcase (Centered Gold-Kicker Business Consult Style) */}
+      <section className="border-t border-[#DFDBD2] bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div>
-            <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
+          <div className="mx-auto text-center">
+            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#B8925A]">
+              {labels["portfolio.section_badge"]}
+            </span>
+            <h2
+              className={`mt-2 text-3xl font-black uppercase tracking-tight text-slate-900 sm:text-4xl ${labelLineClass(
+                labelDisplay["portfolio.section_title"]
+              )}`}
+            >
+              {labels["portfolio.section_title"]}
+            </h2>
+            <p
+              className={`mx-auto mt-3 text-base text-slate-600 ${labelLineClass(
+                labelDisplay["portfolio.section_subtitle"]
+              )}`}
+            >
+              {labels["portfolio.section_subtitle"]}
+            </p>
+          </div>
+
+          <div className="mt-12">
+            <PortfolioShowcase
+              locale={locale}
+              labels={labels}
+              items={portfolio}
+              limit={6}
+            />
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href={`/${locale}/portfolio`}
+              className="inline-flex items-center gap-2 rounded-md bg-[#13223A] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-[#1c3254]"
+            >
+              <span>{isAr ? "عرض جميع النماذج" : "View All Sample Websites"}</span>
+              <ArrowIcon className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section (Centered Gold-Kicker Business Consult Style) */}
+      <section className="border-t border-[#DFDBD2] bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto text-center">
+            <span className="inline-block text-sm font-bold tracking-widest uppercase text-[#B8925A]">
               {labels["services.section_badge"]}
             </span>
             <h2
-              className={`mt-3 text-3xl font-black text-slate-900 sm:text-4xl ${labelLineClass(
+              className={`mt-2 text-3xl font-black uppercase tracking-tight text-slate-900 sm:text-4xl ${labelLineClass(
                 labelDisplay["services.section_title"]
               )}`}
             >
               {labels["services.section_title"]}
             </h2>
             <p
-              className={`mt-3 text-base text-slate-600 ${labelLineClass(
+              className={`mx-auto mt-3 text-base text-slate-600 ${labelLineClass(
                 labelDisplay["services.section_subtitle"]
               )}`}
             >
@@ -259,7 +369,7 @@ export default async function HomePage({
             </p>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <ServiceCatalog
               locale={locale}
               labels={labels}
@@ -271,53 +381,10 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Sample Websites Marketing Showcase */}
-      <section className="border-t border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex-1 min-w-[280px]">
-              <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                {labels["portfolio.section_badge"]}
-              </span>
-              <h2
-                className={`mt-3 text-3xl font-black text-slate-900 sm:text-4xl ${labelLineClass(
-                  labelDisplay["portfolio.section_title"]
-                )}`}
-              >
-                {labels["portfolio.section_title"]}
-              </h2>
-              <p
-                className={`mt-3 text-base text-slate-600 ${labelLineClass(
-                  labelDisplay["portfolio.section_subtitle"]
-                )}`}
-              >
-                {labels["portfolio.section_subtitle"]}
-              </p>
-            </div>
-            <Link
-              href={`/${locale}/portfolio`}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 hover:border-indigo-400 hover:text-indigo-700"
-            >
-              <span>{isAr ? "عرض جميع النماذج" : "View All Samples"}</span>
-              <ArrowIcon className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10">
-            <PortfolioShowcase
-              locale={locale}
-              labels={labels}
-              items={portfolio}
-              limit={6}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Payment Methods Trust Banner */}
-      <section className="border-t border-slate-200 bg-white py-16">
+      <section className="border-t border-[#DFDBD2] bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 p-8 text-white sm:p-12">
+          <div className="rounded-2xl bg-[#13223A] p-8 text-white shadow-xl sm:p-12">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-indigo-200">

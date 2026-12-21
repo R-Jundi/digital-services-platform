@@ -20,6 +20,14 @@ const SURFACE_MODES: Array<{
   border: string;
 }> = [
   {
+    id: "consult",
+    name: "Business Consult",
+    desc: "Executive navy, warm ivory & gold",
+    bg: "#EFECE6",
+    card: "#FFFFFF",
+    border: "#B8925A",
+  },
+  {
     id: "obsidian",
     name: "Obsidian Dark",
     desc: "Deep dark slate & luminous cards",
@@ -54,6 +62,14 @@ const SURFACE_MODES: Array<{
 ];
 
 const THEME_PRESETS = [
+  {
+    id: "business_consult",
+    name: "Executive Navy & Gold",
+    primary: "#B8925A",
+    accent: "#13223A",
+    heroFrom: "#95938D",
+    heroTo: "#7D7B75",
+  },
   {
     id: "indigo",
     name: "Indigo Pro",
