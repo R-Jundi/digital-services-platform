@@ -4,9 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bot,
-  Globe,
   Search,
-  ShieldCheck,
   Smartphone,
   Sparkles,
   Zap,
@@ -336,43 +334,6 @@ export default async function HomePage({
               <span>{isAr ? "عرض جميع النماذج" : "View All Sample Websites"}</span>
               <ArrowIcon className="h-4 w-4" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="border-t border-slate-200 bg-slate-50 py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
-            <Globe className="h-6 w-6" />
-          </div>
-          <h2 className="mt-4 text-3xl font-black text-slate-900">
-            {isAr
-              ? "جاهز لإطلاق موقعك أو تطبيقك أو حجز نطاقك؟"
-              : "Ready to Launch Your Website, Mobile App, or Domain?"}
-          </h2>
-          <p className="mt-2.5 text-base text-slate-600">
-            {isAr
-              ? "تواصل معنا عبر نموذج التواصل أو اسأل المساعد الذكي 24/7 للحصول على إجابة فورية ومتابعة مخصصة."
-              : "Reach out via our contact form or chat with our 24/7 AI Assistant for instant answers and follow-up."}
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-bold text-white hover:bg-slate-800"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              <span>{labels["nav.contact"]}</span>
-            </Link>
-            <AiAgentTriggerButton
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-indigo-700"
-            >
-              <Bot className="h-4 w-4" />
-              <span>
-                {labels["hero.cta_ai"] ||
-                  (isAr ? "تحدث مع المساعد الذكي" : "Ask AI Assistant")}
-              </span>
-            </AiAgentTriggerButton>
           </div>
         </div>
       </section>
