@@ -325,16 +325,6 @@ export default async function HomePage({
               limit={6}
             />
           </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              href={`/${locale}/portfolio`}
-              className="inline-flex items-center gap-2 rounded-md bg-[#13223A] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-[#1c3254]"
-            >
-              <span>{isAr ? "عرض جميع النماذج" : "View All Sample Websites"}</span>
-              <ArrowIcon className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
     </>
