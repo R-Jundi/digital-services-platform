@@ -126,8 +126,22 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   ["portfolio.section_badge", "portfolio", "Signature Work • Interactive Demos", "أعمالنا المختارة • عروض تفاعلية", "Portfolio section badge"],
   ["portfolio.section_title", "portfolio", "Crafted Digital Experiences", "تجارب رقمية ومشاريع نفخر بإطلاقها", "Portfolio section title"],
   ["portfolio.section_subtitle", "portfolio", "Explore live interactive prototypes across e-commerce, mobile apps, real estate, healthcare, and SaaS — engineered for speed, SEO, and lasting impression.", "استعرض نماذج تفاعلية حيّة للمتاجر الإلكترونية وتطبيقات الجوال والعقارات والعيادات والأنظمة السحابية — مصممة للأداء العالي وتصدر نتائج البحث.", "Portfolio section subtitle"],
-  ["portfolio.preview_btn", "portfolio", "Interactive Preview", "معاينة تفاعلية", "Portfolio card preview button"],
+  ["portfolio.preview_btn", "portfolio", "Live Website", "معاينة الموقع", "Portfolio card preview button"],
   ["portfolio.request_similar", "portfolio", "Request Similar Website", "اطلب موقعاً مشابهاً", "Request similar CTA"],
+  [
+    "disclaimer.portfolio",
+    "legal",
+    "Showcase Disclaimer: All sample websites, imagery, brand names, prices, and metrics displayed are illustrative concept demos for marketing showcase purposes only and do not imply endorsement by or affiliation with any third party.",
+    "إخلاء مسؤولية: جميع المواقع النموذجية والصور والعلامات التجارية والأسعار والأرقام المعروضة هي نماذج توضيحية لأغراض العرض التسويقي فقط، ولا تمثل أي جهة تجارية خارجية أو ارتباطاً رسمياً بها.",
+    "Legal disclaimer shown below sample websites and inside live demos",
+  ],
+  [
+    "disclaimer.footer",
+    "legal",
+    "Legal Disclaimer: All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Third-party payment trademarks (PayPal, Visa, Mastercard, CliQ, eFAWATEERcom) belong to their respective owners. Stock imagery and demo sites are for illustrative showcase only.",
+    "إخلاء مسؤولية قانوني: جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. جميع العلامات التجارية لبوابات الدفع (PayPal و Visa و Mastercard و CliQ و eFAWATEERcom) مملوكة لأصحابها، والمواقع النموذجية والصور لأغراض العرض التوضيحي فقط.",
+    "General legal disclaimer shown in the site footer",
+  ],
 
   // Payments Banner
   ["payments.section_title", "checkout", "Flexible Local & International Payments", "خيارات دفع محلية وعالمية مرنة", "Payments trust banner title"],

@@ -139,7 +139,18 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+        {/* Legal Disclaimer */}
+        <div className="mt-10 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-[11px] leading-relaxed text-slate-400">
+          <strong className="text-slate-200">
+            {isAr ? "إخلاء مسؤولية قانوني: " : "Legal Disclaimer: "}
+          </strong>
+          {labels["disclaimer.footer"] ||
+            (isAr
+              ? "جميع الخدمات والأسعار وفترات التسليم التقديرية ونتائج فحص النطاقات وإجابات المساعد الذكي المعروضة في هذا الموقع هي لأغراض معلوماتية عامة فقط ولا تشكل التزاماً تعاقدياً ملزماً إلا بعد التأكيد الكتابي الرسمي. جميع العلامات التجارية لبوابات الدفع مملوكة لأصحابها، والمواقع النموذجية والصور لأغراض العرض التوضيحي فقط."
+              : "All services, estimated delivery timelines, prices, domain availability results, and AI Assistant responses shown on this website are provided for general informational purposes only and do not constitute a legally binding contract until confirmed in a written agreement. Third-party payment trademarks belong to their respective owners. Stock imagery and demo sites are for illustrative showcase only.")}
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {labels["brand.name"] || "DigitalCraft"}.{" "}
             {labels["footer.rights"]}

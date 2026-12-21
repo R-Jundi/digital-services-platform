@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  AlertTriangle,
   ArrowUpRight,
-  BarChart3,
   CheckCircle2,
+  ExternalLink,
   Eye,
   Lock,
   Monitor,
-  ShoppingBag,
   Smartphone,
   Sparkles,
-  Star,
   X,
 } from "lucide-react";
+import { RealSampleWebsiteView } from "@/components/RealSampleWebsiteView";
+import { getRealDemoData } from "@/lib/demo-sites";
 import type { Locale, PortfolioRecord } from "@/lib/types";
 
 interface PortfolioShowcaseProps {
@@ -22,250 +23,6 @@ interface PortfolioShowcaseProps {
   labels: Record<string, string>;
   items: PortfolioRecord[];
   limit?: number;
-}
-
-function RichDeviceMockup({
-  item,
-  isAr,
-}: {
-  item: PortfolioRecord;
-  isAr: boolean;
-}) {
-  const theme = item.preview_theme;
-  const primary = theme.primary || "#0f172a";
-  const secondary = theme.secondary || "#1e1b4b";
-  const accent = theme.accent || "#6366f1";
-  const heroTitle = isAr
-    ? theme.heroTitleAr || item.title_ar
-    : theme.heroTitleEn || item.title_en;
-  const industry = isAr ? item.client_industry_ar : item.client_industry_en;
-  const stats = (theme.stats || []).slice(0, 3);
-
-  // Mobile App Bezel Mockup
-  if (item.category === "mobile_app") {
-    return (
-      <div
-        className="relative flex h-60 items-center justify-center overflow-hidden px-5 pt-5 pb-3"
-        style={{
-          background: `radial-gradient(circle at 20% 15%, ${accent}40, transparent 55%), linear-gradient(145deg, ${primary}, ${secondary})`,
-        }}
-      >
-        {/* Ambient Glow */}
-        <div
-          className="pointer-events-none absolute -bottom-10 h-32 w-48 rounded-full opacity-40 blur-2xl"
-          style={{ backgroundColor: accent }}
-        />
-
-        {/* Sleek Phone Frame */}
-        <div className="relative flex h-full w-44 flex-col overflow-hidden rounded-[1.6rem] border-[3px] border-white/25 bg-slate-950/90 p-2.5 text-white shadow-2xl transition duration-300 group-hover:-translate-y-1">
-          {/* Notch */}
-          <div className="mx-auto mb-2 h-3 w-14 rounded-full bg-black/90 ring-1 ring-white/10" />
-
-          {/* App Header */}
-          <div className="flex items-center justify-between px-1">
-            <span
-              className="rounded-full px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white"
-              style={{ backgroundColor: accent }}
-            >
-              {industry}
-            </span>
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-          </div>
-
-          {/* App Hero Card */}
-          <div
-            className="mt-2 rounded-xl p-2.5 text-white"
-            style={{
-              background: `linear-gradient(135deg, ${accent}, ${secondary})`,
-            }}
-          >
-            <div className="line-clamp-2 text-[10px] font-extrabold leading-tight">
-              {heroTitle}
-            </div>
-            <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-white/20 px-1.5 py-0.5 text-[8px] font-bold">
-              <Star className="h-2.5 w-2.5 fill-amber-300 text-amber-300" />
-              <span>4.9 • iOS & Android</span>
-            </div>
-          </div>
-
-          {/* Mini KPI tiles */}
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
-            {stats.slice(0, 2).map((st, idx) => (
-              <div
-                key={idx}
-                className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-center"
-              >
-                <div className="text-[10px] font-black">{st.value}</div>
-                <div className="truncate text-[7px] text-slate-400">
-                  {isAr ? st.labelAr : st.labelEn}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom Tab Bar */}
-          <div className="mt-auto flex items-center justify-around border-t border-white/10 pt-1.5">
-            <span className="h-1.5 w-4 rounded-full" style={{ backgroundColor: accent }} />
-            <span className="h-1.5 w-3 rounded-full bg-white/25" />
-            <span className="h-1.5 w-3 rounded-full bg-white/25" />
-            <span className="h-1.5 w-3 rounded-full bg-white/25" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Desktop Browser Window Mockup (SaaS, E-Commerce, Website)
-  return (
-    <div
-      className="relative h-60 overflow-hidden p-4 pb-0 text-white"
-      style={{
-        background: `radial-gradient(circle at 85% 15%, ${accent}45, transparent 50%), linear-gradient(145deg, ${primary}, ${secondary})`,
-      }}
-    >
-      {/* Realistic Browser Window */}
-      <div className="flex h-full flex-col overflow-hidden rounded-t-xl border border-b-0 border-white/20 bg-slate-950/80 shadow-2xl backdrop-blur-md transition duration-300 group-hover:-translate-y-1">
-        {/* Browser Chrome */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-black/40 px-3 py-2">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-rose-400/90" />
-            <span className="h-2 w-2 rounded-full bg-amber-400/90" />
-            <span className="h-2 w-2 rounded-full bg-emerald-400/90" />
-          </div>
-          <div
-            dir="ltr"
-            className="flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-0.5 text-[9px] font-medium text-white/80"
-          >
-            <Lock className="h-2.5 w-2.5 text-emerald-400" />
-            <span>https://{item.slug}.live</span>
-          </div>
-          <div className="h-2 w-6 rounded-full bg-white/15" />
-        </div>
-
-        {/* Category-specific Rich UI Interior */}
-        {item.category === "saas" ? (
-          <div className="grid flex-1 grid-cols-12 gap-2.5 p-3">
-            {/* Mini Sidebar */}
-            <div className="col-span-3 flex flex-col gap-1.5 rounded-lg bg-white/5 p-2">
-              <div className="h-2 w-10 rounded-full" style={{ backgroundColor: accent }} />
-              <div className="h-1.5 w-full rounded-full bg-white/20" />
-              <div className="h-1.5 w-4/5 rounded-full bg-white/15" />
-              <div className="h-1.5 w-3/5 rounded-full bg-white/10" />
-              <div className="mt-auto h-5 rounded-md bg-white/10" />
-            </div>
-            {/* Dashboard Canvas */}
-            <div className="col-span-9 flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <div className="truncate text-[10px] font-extrabold text-white">
-                  {heroTitle}
-                </div>
-                <BarChart3 className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} />
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {stats.map((st, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-lg border border-white/10 bg-white/5 p-1.5"
-                  >
-                    <div className="text-[11px] font-black text-white">{st.value}</div>
-                    <div className="truncate text-[8px] text-slate-400">
-                      {isAr ? st.labelAr : st.labelEn}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {/* Sparkline Chart */}
-              <div className="mt-auto flex h-14 items-end gap-1.5 rounded-lg border border-white/10 bg-white/5 p-2">
-                {[38, 52, 46, 68, 62, 82, 75, 96].map((h, i) => (
-                  <div
-                    key={i}
-                    className="flex-1 rounded-t-xs transition-all"
-                    style={{
-                      height: `${h}%`,
-                      backgroundColor: i >= 6 ? accent : "rgba(255,255,255,0.22)",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : item.category === "ecommerce" ? (
-          <div className="flex flex-1 flex-col gap-2 p-3">
-            {/* Store Nav */}
-            <div className="flex items-center justify-between">
-              <span
-                className="rounded-full px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white"
-                style={{ backgroundColor: accent }}
-              >
-                {industry}
-              </span>
-              <div className="flex items-center gap-1.5 text-[9px] text-white/80">
-                <ShoppingBag className="h-3 w-3" style={{ color: accent }} />
-                <span>24/7 Checkout</span>
-              </div>
-            </div>
-            <div className="line-clamp-1 text-xs font-extrabold text-white">
-              {heroTitle}
-            </div>
-            {/* Mini Product Shelf */}
-            <div className="mt-auto grid grid-cols-3 gap-2">
-              {stats.map((st, idx) => (
-                <div
-                  key={idx}
-                  className="overflow-hidden rounded-lg border border-white/10 bg-white/5 p-2"
-                >
-                  <div
-                    className="mb-1.5 h-8 rounded-md"
-                    style={{
-                      background: `linear-gradient(135deg, ${accent}66, rgba(255,255,255,0.08))`,
-                    }}
-                  />
-                  <div className="text-[10px] font-black text-white">{st.value}</div>
-                  <div className="truncate text-[8px] text-slate-400">
-                    {isAr ? st.labelAr : st.labelEn}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-1 flex-col justify-between p-3.5">
-            <div>
-              <div className="flex items-center justify-between">
-                <span
-                  className="inline-block rounded-full px-2.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white"
-                  style={{ backgroundColor: accent }}
-                >
-                  {industry}
-                </span>
-                <div className="flex gap-1.5">
-                  <span className="h-1.5 w-6 rounded-full bg-white/25" />
-                  <span className="h-1.5 w-6 rounded-full bg-white/25" />
-                </div>
-              </div>
-              <h4 className="mt-2.5 line-clamp-2 text-sm font-black leading-snug text-white">
-                {heroTitle}
-              </h4>
-            </div>
-
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {stats.map((st, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-lg border border-white/10 bg-white/10 px-2 py-1.5 text-center backdrop-blur-xs"
-                >
-                  <div className="text-xs font-black text-white">{st.value}</div>
-                  <div className="truncate text-[8px] text-white/75">
-                    {isAr ? st.labelAr : st.labelEn}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
 }
 
 export function PortfolioShowcase({
@@ -290,6 +47,12 @@ export function PortfolioShowcase({
   const visible = items
     .filter((i) => filter === "all" || i.category === filter)
     .slice(0, limit || items.length);
+
+  const portfolioDisclaimer =
+    labels["disclaimer.portfolio"] ||
+    (isAr
+      ? "إخلاء مسؤولية: جميع المواقع النموذجية والصور والعلامات والأسعار المعروضة أدناه هي نماذج توضيحية لأغراض العرض التسويقي فقط، ولا تمثل ارتباطاً بأي علامة تجارية خارجية."
+      : "Showcase Disclaimer: All sample websites, imagery, brand names, and figures displayed are illustrative concept demos for marketing purposes only and do not imply endorsement by or affiliation with any third party.");
 
   return (
     <div>
@@ -317,39 +80,92 @@ export function PortfolioShowcase({
           const title = isAr ? item.title_ar : item.title_en;
           const summary = isAr ? item.summary_ar : item.summary_en;
           const highlights = isAr ? item.highlights_ar : item.highlights_en;
+          const demo = getRealDemoData(item.slug, item.title_en, item.title_ar);
+          const accent = item.preview_theme.accent || "#6366f1";
 
           return (
             <article
               key={item.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-2xl hover:shadow-indigo-950/30"
             >
-              {/* Rich Interactive Device Showcase */}
+              {/* Real Website Screenshot Card with High-Res Photography */}
               <div
-                className="relative cursor-pointer"
+                className="relative cursor-pointer overflow-hidden bg-slate-950"
                 onClick={() => {
                   setViewport(item.category === "mobile_app" ? "mobile" : "desktop");
                   setSelected(item);
                 }}
               >
-                <RichDeviceMockup item={item} isAr={isAr} />
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/0 transition duration-300 group-hover:bg-slate-950/35">
-                  <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/85 px-4 py-2 text-xs font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <Eye className="h-3.5 w-3.5 text-indigo-400" />
-                    <span>{isAr ? "معاينة تفاعلية حيّة" : "Launch Live Demo"}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                {/* Browser Top Bar */}
+                <div className="flex items-center justify-between border-b border-white/10 bg-slate-950 px-3.5 py-2 text-[10px] text-slate-300">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-rose-400" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  </div>
+                  <span
+                    dir="ltr"
+                    className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-slate-200"
+                  >
+                    <Lock className="h-2.5 w-2.5 text-emerald-400" />
+                    {item.slug}.demo
                   </span>
+                  <span className="text-[9px] font-bold uppercase text-indigo-300">
+                    {item.category.replace("_", " ")}
+                  </span>
+                </div>
+
+                {/* Real Full-Bleed Website Hero Photo + Live Mini Navbar */}
+                <div className="relative h-56 w-full overflow-hidden">
+                  <img
+                    src={demo.heroImage}
+                    alt={title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/20" />
+
+                  {/* Mini Sample Site Navbar Overlay */}
+                  <div className="absolute top-3 inset-x-3 flex items-center justify-between rounded-lg border border-white/15 bg-slate-950/60 px-3 py-1.5 text-[10px] text-white backdrop-blur-md">
+                    <span className="font-black tracking-tight">
+                      {isAr ? demo.brandAr : demo.brandEn}
+                    </span>
+                    <div className="hidden gap-2.5 text-[9px] text-white/80 sm:flex">
+                      {(isAr ? demo.navAr : demo.navEn).slice(0, 3).map((n, idx) => (
+                        <span key={idx}>{n}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Hero Caption Overlay */}
+                  <div className="absolute bottom-3 inset-x-3 text-white">
+                    <span
+                      className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white shadow"
+                      style={{ backgroundColor: accent }}
+                    >
+                      {isAr ? item.client_industry_ar : item.client_industry_en}
+                    </span>
+                    <h4 className="mt-1.5 line-clamp-1 text-sm font-black text-white">
+                      {isAr
+                        ? item.preview_theme.heroTitleAr || title
+                        : item.preview_theme.heroTitleEn || title}
+                    </h4>
+                  </div>
+
+                  {/* Hover Action Pill */}
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/0 transition duration-300 group-hover:bg-slate-950/40">
+                    <span className="inline-flex translate-y-2 items-center gap-1.5 rounded-full border border-white/25 bg-slate-950/90 px-4 py-2 text-xs font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <Eye className="h-3.5 w-3.5 text-indigo-400" />
+                      <span>{isAr ? "افتح الموقع الحي" : "Open Live Website"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-extrabold text-slate-900">{title}</h3>
-                    <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-indigo-700">
-                      {item.category.replace("_", " ")}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <h3 className="text-lg font-extrabold text-slate-900">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                     {summary}
                   </p>
 
@@ -376,8 +192,16 @@ export function PortfolioShowcase({
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-indigo-400"
                   >
                     <Eye className="h-4 w-4" />
-                    <span>{labels["portfolio.preview_btn"] || "Live Demo"}</span>
+                    <span>{isAr ? "معاينة الموقع" : "Live Website"}</span>
                   </button>
+                  <Link
+                    href={`/${locale}/demo/${encodeURIComponent(item.slug)}`}
+                    target="_blank"
+                    className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-indigo-400"
+                    title={isAr ? "فتح في نافذة كاملة" : "Open Fullscreen"}
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </Link>
                   <Link
                     href={`/${locale}/order?sample=${encodeURIComponent(item.slug)}`}
                     style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
@@ -393,19 +217,25 @@ export function PortfolioShowcase({
         })}
       </div>
 
-      {/* Interactive Live Preview Modal */}
+      {/* Portfolio Legal Disclaimer */}
+      <div className="mt-8 flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-slate-600">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+        <p>{portfolioDisclaimer}</p>
+      </div>
+
+      {/* Full Interactive Real Sample Website Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 sm:p-5 backdrop-blur-sm"
           onClick={() => setSelected(null)}
         >
           <div
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-2xl"
+            className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-3">
               <div>
-                <h3 className="text-base font-extrabold text-white">
+                <h3 className="text-sm font-extrabold text-white sm:text-base">
                   {isAr ? selected.title_ar : selected.title_en}
                 </h3>
                 <p className="text-xs text-slate-400">
@@ -439,6 +269,16 @@ export function PortfolioShowcase({
                     <span>{isAr ? "جوال" : "Mobile"}</span>
                   </button>
                 </div>
+                <Link
+                  href={`/${locale}/demo/${encodeURIComponent(selected.slug)}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-800"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">
+                    {isAr ? "فتح بشاشة كاملة" : "Full Page"}
+                  </span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
@@ -449,103 +289,18 @@ export function PortfolioShowcase({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-slate-900/60 p-6">
+            <div className="flex-1 overflow-y-auto bg-slate-900/80 p-3 sm:p-5">
               <div
                 className={`mx-auto overflow-hidden rounded-2xl border border-white/15 shadow-2xl transition-all ${
-                  viewport === "mobile" ? "max-w-[360px]" : "w-full"
+                  viewport === "mobile" ? "max-w-[390px]" : "w-full"
                 }`}
-                style={{
-                  background: `linear-gradient(135deg, ${
-                    selected.preview_theme.primary || "#0f172a"
-                  }, ${selected.preview_theme.secondary || "#1e1b4b"})`,
-                }}
               >
-                <div className="flex items-center justify-between border-b border-white/10 bg-black/30 px-4 py-2.5 text-xs text-white/80">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </div>
-                  <span dir="ltr" className="font-mono text-[11px]">
-                    https://{selected.slug}.digitalcraft.demo
-                  </span>
-                </div>
-
-                <div className="p-6 sm:p-8 text-white">
-                  <span
-                    className="inline-block rounded-full px-3 py-1 text-xs font-bold"
-                    style={{
-                      backgroundColor: selected.preview_theme.accent || "#6366f1",
-                    }}
-                  >
-                    {isAr
-                      ? selected.client_industry_ar
-                      : selected.client_industry_en}
-                  </span>
-                  <h4 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">
-                    {isAr
-                      ? selected.preview_theme.heroTitleAr || selected.title_ar
-                      : selected.preview_theme.heroTitleEn || selected.title_en}
-                  </h4>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">
-                    {isAr ? selected.summary_ar : selected.summary_en}
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-3 gap-3">
-                    {(selected.preview_theme.stats || []).map((st, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-xl border border-white/15 bg-black/25 p-3.5 text-center backdrop-blur-xs"
-                      >
-                        <div className="text-xl font-black text-white">
-                          {st.value}
-                        </div>
-                        <div className="mt-0.5 text-xs text-white/75">
-                          {isAr ? st.labelAr : st.labelEn}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {(isAr ? selected.highlights_ar : selected.highlights_en).map(
-                      (h, i) => (
-                        <span
-                          key={i}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold"
-                        >
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
-                          {h}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
+                <RealSampleWebsiteView
+                  item={selected}
+                  locale={locale}
+                  disclaimerText={portfolioDisclaimer}
+                />
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-950 px-5 py-3.5">
-              <div className="flex flex-wrap gap-1.5">
-                {selected.tech_stack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <Link
-                href={`/${locale}/order?sample=${encodeURIComponent(selected.slug)}`}
-                onClick={() => setSelected(null)}
-                style={{ backgroundColor: "var(--brand-primary, #4f46e5)" }}
-                className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white hover:opacity-90"
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>
-                  {isAr ? "اطلب مشروعاً مشابهاً الآن" : "Build a Project Like This"}
-                </span>
-              </Link>
             </div>
           </div>
         </div>
