@@ -24,29 +24,46 @@ export async function PUT(request: Request) {
   }> = Array.isArray(body.labels) ? body.labels : [body];
 
   const db = getDb();
-  const stmt = db.prepare(`
+  const findStmt = db.prepare("SELECT key FROM labels WHERE key = ?");
+  const updateStmt = db.prepare(`
+    UPDATE labels SET
+      value_en = ?,
+      value_ar = ?,
+      display_lines = COALESCE(NULLIF(?, ''), display_lines),
+      category = COALESCE(NULLIF(?, ''), category),
+      description = COALESCE(NULLIF(?, ''), description),
+      updated_at = datetime('now')
+    WHERE key = ?
+  `);
+  const insertStmt = db.prepare(`
     INSERT INTO labels (key, category, value_en, value_ar, description, display_lines, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-    ON CONFLICT(key) DO UPDATE SET
-      value_en = excluded.value_en,
-      value_ar = excluded.value_ar,
-      display_lines = COALESCE(NULLIF(excluded.display_lines, ''), labels.display_lines),
-      category = COALESCE(NULLIF(excluded.category, ''), labels.category),
-      description = COALESCE(NULLIF(excluded.description, ''), labels.description),
-      updated_at = datetime('now')
   `);
 
   const tx = db.transaction(() => {
     for (const item of updates) {
       if (!item.key) continue;
-      stmt.run(
-        item.key.trim(),
-        item.category || "common",
-        item.value_en ?? "",
-        item.value_ar ?? "",
-        item.description || "",
-        item.display_lines || "auto"
-      );
+      const key = item.key.trim();
+      const exists = findStmt.get(key);
+      if (exists) {
+        updateStmt.run(
+          item.value_en ?? "",
+          item.value_ar ?? "",
+          item.display_lines || "",
+          item.category || "",
+          item.description || "",
+          key
+        );
+      } else {
+        insertStmt.run(
+          key,
+          item.category || "common",
+          item.value_en ?? "",
+          item.value_ar ?? "",
+          item.description || "",
+          item.display_lines || "auto"
+        );
+      }
     }
   });
   tx();
