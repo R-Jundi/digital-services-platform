@@ -103,6 +103,17 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   ["stats.support_value", "hero", "24/7", "24/7", "Metric 4 value"],
   ["stats.support_label", "hero", "AI Assistant & Team Follow-Up", "مساعد ذكي ومتابعة مستمرة", "Metric 4 label"],
 
+  // Homepage Editorial Statement & Pillars
+  ["home.statement_title", "homepage", "ZERO TECHNICAL HASSLE NEEDED", "لا حاجة لخبرة برمجية — نطلق مشروعك بالكامل", "Homepage statement heading (left column)"],
+  ["home.statement_lead", "homepage", "We combine executive design, #1 Google SEO architecture, iOS & Android mobile apps, and domain registration with local & global payments under one roof.", "نجمع بين التصميم الفاخر وهندسة محركات البحث SEO وتطبيقات الجوال وحجز النطاقات مع بوابات الدفع المحلية والعالمية في منصة واحدة متكاملة.", "Homepage statement lead paragraph"],
+  ["home.statement_body", "homepage", "Manage every headline, service package, and sample website live in English & Arabic while our built-in AI Assistant answers client questions 24/7.", "تحكم بموقعك بالكامل بالعربية والإنجليزية عبر لوحة إدارة فورية ومساعد ذكي يرد على استفسارات عملائك على مدار الساعة.", "Homepage statement supporting paragraph"],
+  ["home.pillar1_title", "homepage", "Engineered for #1 Google SEO", "هندسة SEO لتصدر جوجل", "Homepage feature card 1 title"],
+  ["home.pillar1_desc", "homepage", "Server-rendered pages, bilingual hreflang tags, dynamic sitemaps, and JSON-LD schema out of the box.", "بنية SSR سريعة، وسوم hreflang ثنائية اللغة، خريطة موقع XML، وبيانات منظمة JSON-LD لكل صفحة.", "Homepage feature card 1 description"],
+  ["home.pillar2_title", "homepage", "Websites, Apps & Domains Under One Roof", "مواقع وتطبيقات متكاملة", "Homepage feature card 2 title"],
+  ["home.pillar2_desc", "homepage", "Launch your bilingual website, iOS/Android mobile app, and .com/.jo domain managed from one place.", "نربط موقعك وتطبيقك على iOS و Android ونطاقك الرسمي (.com / .jo) بلوحة تحكم واحدة.", "Homepage feature card 2 description"],
+  ["home.pillar3_title", "homepage", "Flexible Local & Global Payments", "دفع مرن وإطلاق سريع", "Homepage feature card 3 title"],
+  ["home.pillar3_desc", "homepage", "Checkout smoothly with PayPal, Visa/Mastercard, CliQ, Bank Transfer, or eFAWATEERcom.", "ادفع بسهولة عبر PayPal أو Visa أو CliQ أو التحويل البنكي أو eFAWATEERcom مع تتبع فوري.", "Homepage feature card 3 description"],
+
   // Services
   ["services.section_badge", "services", "Our Core Offerings", "خدماتنا الأساسية", "Services section badge"],
   ["services.section_title", "services", "Everything You Need to Launch & Grow Online", "كل ما تحتاجه لإطلاق وتوسيع حضورك الرقمي", "Services section title"],

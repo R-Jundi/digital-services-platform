@@ -229,22 +229,37 @@ export default async function HomePage({
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid items-start gap-8 border-b border-[#DFDBD2] pb-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-black uppercase tracking-tight text-slate-900 sm:text-3xl leading-snug">
-              {isAr
-                ? "لا حاجة لخبرة برمجية — نطلق مشروعك بالكامل"
-                : "ZERO TECHNICAL HASSLE NEEDED"}
+            <h2
+              className={`text-2xl font-black uppercase tracking-tight text-slate-900 sm:text-3xl leading-snug ${labelLineClass(
+                labelDisplay["home.statement_title"]
+              )}`}
+            >
+              {labels["home.statement_title"] ||
+                (isAr
+                  ? "لا حاجة لخبرة برمجية — نطلق مشروعك بالكامل"
+                  : "ZERO TECHNICAL HASSLE NEEDED")}
             </h2>
           </div>
           <div className="lg:col-span-8 space-y-3">
-            <p className="text-lg font-extrabold leading-relaxed text-slate-900 sm:text-xl">
-              {isAr
-                ? "نجمع بين التصميم الفاخر وهندسة محركات البحث SEO وتطبيقات الجوال وحجز النطاقات مع بوابات الدفع المحلية والعالمية في منصة واحدة متكاملة."
-                : "We combine executive design, #1 Google SEO architecture, iOS & Android mobile apps, and domain registration with local & global payments under one roof."}
+            <p
+              className={`text-lg font-extrabold leading-relaxed text-slate-900 sm:text-xl ${labelLineClass(
+                labelDisplay["home.statement_lead"]
+              )}`}
+            >
+              {labels["home.statement_lead"] ||
+                (isAr
+                  ? "نجمع بين التصميم الفاخر وهندسة محركات البحث SEO وتطبيقات الجوال وحجز النطاقات مع بوابات الدفع المحلية والعالمية في منصة واحدة متكاملة."
+                  : "We combine executive design, #1 Google SEO architecture, iOS & Android mobile apps, and domain registration with local & global payments under one roof.")}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600">
-              {isAr
-                ? "تحكم بموقعك بالكامل بالعربية والإنجليزية عبر لوحة إدارة فورية ومساعد ذكي يرد على استفسارات عملائك على مدار الساعة."
-                : "Manage every headline, service package, and sample website live in English & Arabic while our built-in AI Assistant answers client questions 24/7."}
+            <p
+              className={`text-sm leading-relaxed text-slate-600 ${labelLineClass(
+                labelDisplay["home.statement_body"]
+              )}`}
+            >
+              {labels["home.statement_body"] ||
+                (isAr
+                  ? "تحكم بموقعك بالكامل بالعربية والإنجليزية عبر لوحة إدارة فورية ومساعد ذكي يرد على استفسارات عملائك على مدار الساعة."
+                  : "Manage every headline, service package, and sample website live in English & Arabic while our built-in AI Assistant answers client questions 24/7.")}
             </p>
           </div>
         </div>
@@ -253,24 +268,46 @@ export default async function HomePage({
           {[
             {
               icon: Search,
-              title: isAr ? "هندسة SEO لتصدر جوجل" : "Engineered for #1 Google SEO",
-              desc: isAr
-                ? "بنية SSR سريعة، وسوم hreflang ثنائية اللغة، خريطة موقع XML، وبيانات منظمة JSON-LD لكل صفحة."
-                : "Server-rendered pages, bilingual hreflang tags, dynamic sitemaps, and JSON-LD schema out of the box.",
+              titleKey: "home.pillar1_title",
+              descKey: "home.pillar1_desc",
+              title:
+                labels["home.pillar1_title"] ||
+                (isAr ? "هندسة SEO لتصدر جوجل" : "Engineered for #1 Google SEO"),
+              desc:
+                labels["home.pillar1_desc"] ||
+                (isAr
+                  ? "بنية SSR سريعة، وسوم hreflang ثنائية اللغة، خريطة موقع XML، وبيانات منظمة JSON-LD لكل صفحة."
+                  : "Server-rendered pages, bilingual hreflang tags, dynamic sitemaps, and JSON-LD schema out of the box."),
             },
             {
               icon: Smartphone,
-              title: isAr ? "مواقع وتطبيقات متكاملة" : "Websites, Apps & Domains Under One Roof",
-              desc: isAr
-                ? "نربط موقعك وتطبيقك على iOS و Android ونطاقك الرسمي (.com / .jo) بلوحة تحكم واحدة."
-                : "Launch your bilingual website, iOS/Android mobile app, and .com/.jo domain managed from one place.",
+              titleKey: "home.pillar2_title",
+              descKey: "home.pillar2_desc",
+              title:
+                labels["home.pillar2_title"] ||
+                (isAr
+                  ? "مواقع وتطبيقات متكاملة"
+                  : "Websites, Apps & Domains Under One Roof"),
+              desc:
+                labels["home.pillar2_desc"] ||
+                (isAr
+                  ? "نربط موقعك وتطبيقك على iOS و Android ونطاقك الرسمي (.com / .jo) بلوحة تحكم واحدة."
+                  : "Launch your bilingual website, iOS/Android mobile app, and .com/.jo domain managed from one place."),
             },
             {
               icon: Zap,
-              title: isAr ? "دفع مرن وإطلاق سريع" : "Flexible Local & Global Payments",
-              desc: isAr
-                ? "ادفع بسهولة عبر PayPal أو Visa أو CliQ أو التحويل البنكي أو eFAWATEERcom مع تتبع فوري."
-                : "Checkout smoothly with PayPal, Visa/Mastercard, CliQ, Bank Transfer, or eFAWATEERcom.",
+              titleKey: "home.pillar3_title",
+              descKey: "home.pillar3_desc",
+              title:
+                labels["home.pillar3_title"] ||
+                (isAr
+                  ? "دفع مرن وإطلاق سريع"
+                  : "Flexible Local & Global Payments"),
+              desc:
+                labels["home.pillar3_desc"] ||
+                (isAr
+                  ? "ادفع بسهولة عبر PayPal أو Visa أو CliQ أو التحويل البنكي أو eFAWATEERcom مع تتبع فوري."
+                  : "Checkout smoothly with PayPal, Visa/Mastercard, CliQ, Bank Transfer, or eFAWATEERcom."),
             },
           ].map((pillar, i) => {
             const Icon = pillar.icon;
@@ -282,10 +319,18 @@ export default async function HomePage({
                 <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-extrabold text-slate-900">
+                <h3
+                  className={`mt-4 text-lg font-extrabold text-slate-900 ${labelLineClass(
+                    labelDisplay[pillar.titleKey]
+                  )}`}
+                >
                   {pillar.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                <p
+                  className={`mt-1.5 text-sm leading-relaxed text-slate-600 ${labelLineClass(
+                    labelDisplay[pillar.descKey]
+                  )}`}
+                >
                   {pillar.desc}
                 </p>
               </div>
