@@ -35,12 +35,18 @@ export default async function LocaleLayout({
   } as React.CSSProperties;
 
   const surfaceMode = settings.theme_mode || "obsidian";
+  const layoutWidth = settings.layout_width || "wide";
+  const lineMode = settings.layout_line_mode || "single";
+  const cardView = settings.layout_card_view || "grid_3";
 
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
       lang={locale}
       data-surface={surfaceMode}
+      data-layout-width={layoutWidth}
+      data-line-mode={lineMode}
+      data-card-view={cardView}
       style={themeVars}
       className={`site-shell flex min-h-screen flex-col ${isAr ? "font-arabic" : "font-latin"}`}
     >

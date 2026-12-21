@@ -88,7 +88,7 @@ export function ServiceCatalog({
         </div>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="layout-cards-grid mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((s) => {
           const title = isAr ? s.title_ar : s.title_en;
           const desc = isAr ? s.short_desc_ar : s.short_desc_en;

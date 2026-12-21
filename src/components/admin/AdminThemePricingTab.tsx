@@ -1,8 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Moon, Palette, Percent, Save } from "lucide-react";
-import type { Currency, SiteSettings, ThemeMode } from "@/lib/types";
+import { Check, Columns3, Moon, Palette, Percent, Save } from "lucide-react";
+import type {
+  Currency,
+  LayoutCardView,
+  LayoutLineMode,
+  LayoutWidth,
+  SiteSettings,
+  ThemeMode,
+} from "@/lib/types";
 
 const SURFACE_MODES: Array<{
   id: ThemeMode;
@@ -175,6 +182,85 @@ export function AdminThemePricingTab({
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Display & Layout Controls */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
+        <div className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+          <Columns3 className="h-5 w-5 text-indigo-500" />
+          <span>Display & Layout Options (Single-Row vs Multi-Row & Grid)</span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          <div>
+            <label className="block text-xs font-bold text-slate-600">
+              Line & Button Display Mode
+            </label>
+            <select
+              value={settings.layout_line_mode || "single"}
+              onChange={(e) =>
+                onChange({
+                  ...settings,
+                  layout_line_mode: e.target.value as LayoutLineMode,
+                })
+              }
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+            >
+              <option value="single">Single-Row Compact (No 2-Row Wraps)</option>
+              <option value="wrap">Multi-Row Relaxed Wrap</option>
+            </select>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Keeps navbar links, hero buttons, and headlines on clean single rows.
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-600">
+              Page Container Width
+            </label>
+            <select
+              value={settings.layout_width || "wide"}
+              onChange={(e) =>
+                onChange({
+                  ...settings,
+                  layout_width: e.target.value as LayoutWidth,
+                })
+              }
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+            >
+              <option value="standard">Standard (1280px)</option>
+              <option value="wide">Wide (1440px — Recommended)</option>
+              <option value="full">Full Screen Width (96%)</option>
+            </select>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Wider containers give lines more room so fewer items wrap.
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-600">
+              Services & Portfolio Cards Layout
+            </label>
+            <select
+              value={settings.layout_card_view || "grid_3"}
+              onChange={(e) =>
+                onChange({
+                  ...settings,
+                  layout_card_view: e.target.value as LayoutCardView,
+                })
+              }
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+            >
+              <option value="grid_3">3 Columns Grid</option>
+              <option value="grid_4">4 Columns Wide Grid</option>
+              <option value="grid_2">2 Columns Large Cards</option>
+              <option value="list">1 Column Full-Width Rows (List)</option>
+            </select>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Choose how service packages and sample websites are arranged.
+            </p>
+          </div>
         </div>
       </div>
 

@@ -48,6 +48,11 @@ export function getSiteSettings(): SiteSettings {
     theme_accent: map.theme_accent || "#10b981",
     theme_hero_from: map.theme_hero_from || "#020617",
     theme_hero_to: map.theme_hero_to || "#1e1b4b",
+    layout_width: (map.layout_width as SiteSettings["layout_width"]) || "wide",
+    layout_line_mode:
+      (map.layout_line_mode as SiteSettings["layout_line_mode"]) || "single",
+    layout_card_view:
+      (map.layout_card_view as SiteSettings["layout_card_view"]) || "grid_3",
     pricing_discount_percent: map.pricing_discount_percent || "0",
     pricing_promo_en: map.pricing_promo_en || "",
     pricing_promo_ar: map.pricing_promo_ar || "",

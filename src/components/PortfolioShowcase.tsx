@@ -64,7 +64,7 @@ export function PortfolioShowcase({
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="layout-cards-grid grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((item) => {
           const title = isAr ? item.title_ar : item.title_en;
           const industry = isAr ? item.client_industry_ar : item.client_industry_en;

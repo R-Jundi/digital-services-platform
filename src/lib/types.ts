@@ -2,6 +2,9 @@ export type Locale = "en" | "ar";
 export type Currency = "USD" | "JOD";
 
 export type ThemeMode = "obsidian" | "midnight" | "charcoal" | "light";
+export type LayoutWidth = "standard" | "wide" | "full";
+export type LayoutLineMode = "single" | "wrap";
+export type LayoutCardView = "grid_3" | "grid_4" | "grid_2" | "list";
 
 export interface SiteSettings {
   whatsapp_number: string;
@@ -19,6 +22,9 @@ export interface SiteSettings {
   theme_accent: string;
   theme_hero_from: string;
   theme_hero_to: string;
+  layout_width: LayoutWidth;
+  layout_line_mode: LayoutLineMode;
+  layout_card_view: LayoutCardView;
   pricing_discount_percent: string;
   pricing_promo_en: string;
   pricing_promo_ar: string;

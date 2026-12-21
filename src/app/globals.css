@@ -176,3 +176,47 @@
 :is([data-surface="obsidian"], [data-surface="midnight"], [data-surface="charcoal"]) .divide-slate-100 > :not(:first-child) {
   border-color: var(--surface-border) !important;
 }
+
+/* ==========================================================================
+   Admin-Controlled Display & Layout Modes (Width, Line Wrapping, Card Grid)
+   ========================================================================== */
+
+[data-layout-width="wide"] .max-w-7xl {
+  max-width: 90rem;
+}
+
+[data-layout-width="full"] .max-w-7xl {
+  max-width: 96%;
+}
+
+/* Single-Line Compact Mode: prevents awkward 2-row wrapping on nav, buttons, badges & headings */
+[data-line-mode="single"] header a,
+[data-line-mode="single"] header button,
+[data-line-mode="single"] section a.inline-flex,
+[data-line-mode="single"] section button.inline-flex {
+  white-space: nowrap;
+}
+
+[data-line-mode="single"] .max-w-3xl {
+  max-width: 64rem;
+}
+
+[data-line-mode="single"] .max-w-2xl {
+  max-width: 56rem;
+}
+
+/* Card Grid Column Options for Services & Portfolio */
+@media (min-width: 1024px) {
+  [data-card-view="grid_4"] .layout-cards-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  [data-card-view="grid_2"] .layout-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  [data-card-view="list"] .layout-cards-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
