@@ -102,8 +102,8 @@ export default async function HomePage({
             "linear-gradient(135deg, var(--hero-from, #95938D) 0%, var(--hero-to, #7D7B75) 100%)",
         }}
       >
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-14 sm:px-6 lg:px-8 lg:pt-8 lg:pb-16">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left Editorial Typography */}
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-md bg-black/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-xs">
