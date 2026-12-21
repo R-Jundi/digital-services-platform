@@ -123,9 +123,9 @@ const DEFAULT_LABELS: Array<[string, string, string, string, string]> = [
   ["domains.search_btn", "domains", "Check Availability", "تحقق من التوفر", "Domain search button"],
 
   // Portfolio / Sample Websites
-  ["portfolio.section_badge", "portfolio", "Live Marketing Showcase", "معرض الأعمال التسويقي", "Portfolio section badge"],
-  ["portfolio.section_title", "portfolio", "Sample Websites & Apps Built to Convert", "نماذج مواقع وتطبيقات مصممة لزيادة المبيعات", "Portfolio section title"],
-  ["portfolio.section_subtitle", "portfolio", "Preview interactive layouts across real estate, e-commerce, restaurants, healthcare, corporate, and SaaS — ready to customize for your brand.", "استعرض نماذج تفاعلية في العقارات والتجارة الإلكترونية والمطاعم والعيادات والشركات والأنظمة السحابية — جاهزة للتخصيص لعلامتك.", "Portfolio section subtitle"],
+  ["portfolio.section_badge", "portfolio", "Signature Work • Interactive Demos", "أعمالنا المختارة • عروض تفاعلية", "Portfolio section badge"],
+  ["portfolio.section_title", "portfolio", "Crafted Digital Experiences", "تجارب رقمية ومشاريع نفخر بإطلاقها", "Portfolio section title"],
+  ["portfolio.section_subtitle", "portfolio", "Explore live interactive prototypes across e-commerce, mobile apps, real estate, healthcare, and SaaS — engineered for speed, SEO, and lasting impression.", "استعرض نماذج تفاعلية حيّة للمتاجر الإلكترونية وتطبيقات الجوال والعقارات والعيادات والأنظمة السحابية — مصممة للأداء العالي وتصدر نتائج البحث.", "Portfolio section subtitle"],
   ["portfolio.preview_btn", "portfolio", "Interactive Preview", "معاينة تفاعلية", "Portfolio card preview button"],
   ["portfolio.request_similar", "portfolio", "Request Similar Website", "اطلب موقعاً مشابهاً", "Request similar CTA"],
 
